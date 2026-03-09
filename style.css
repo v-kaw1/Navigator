@@ -1,0 +1,14 @@
+#map-container {
+    position: relative;
+    display: inline-block;
+}
+
+#mapImage {
+    display: block;
+}
+
+#canvasMap {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
