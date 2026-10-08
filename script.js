@@ -59,7 +59,7 @@ async function loadNavigationData() {
             edges.push({
                 id: id,
                 path: path,
-                distance: path.getTotalLength() // this gives the length of the paths
+                distance: path.getTotalLength()
             });
         });
     }
@@ -104,8 +104,10 @@ function findClosestPositionOnPath(path, node) {
 }
 
 
-// Find which nodes are on each edge
+// Find nodes on each edge
 function findNodesOnEdges() {
+
+    const graphEdges = [];
 
     edges.forEach(edge => {
 
@@ -115,7 +117,7 @@ function findNodesOnEdges() {
 
             const result = findClosestPositionOnPath(edge.path, node);
 
-            //  if it is close, node is considered part of path
+            //  if it is close enough, Node is considered part of the path
             if (result.distance <= 10) {
 
                 connectedNodes.push({
@@ -126,15 +128,37 @@ function findNodesOnEdges() {
             }
         }
 
-        // sort nodes in the order they show up on path
+        // Put nodes in the order they appear on the path
         connectedNodes.sort((a, b) => a.position - b.position);
 
-        console.log(edge.id, connectedNodes);
+
+        // Create graph edges between consecutive nodes
+        for (let i = 0; i < connectedNodes.length - 1; i++) {
+
+            const start = connectedNodes[i];
+            const end = connectedNodes[i + 1];
+
+            const distance = end.position - start.position;
+
+            graphEdges.push({
+                id: `${edge.id}-${i + 1}`,
+                from: start.id,
+                to: end.id,
+                distance: distance
+            });
+        }
     });
+
+
+    console.log("Graph edges:", graphEdges);
+
+    return graphEdges;
 }
 
 
-// start to loading the navig data
+// start to loading the nav data
 loadNavigationData().then(() => {
-    findNodesOnEdges();
+
+    const graphEdges = findNodesOnEdges();
+
 });
