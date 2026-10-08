@@ -1,10 +1,10 @@
 console.log("script loaded");
 
-// Navigation nodes
+// nodes
 const nodes = {};
 
 
-// Navigation edges
+// edges
 const edges = [];
 
 
@@ -17,8 +17,7 @@ async function loadNavigationData() {
     const parser = new DOMParser();
     const svg = parser.parseFromString(svgText, "image/svg+xml");
 
-
-    // navigation layers
+    // nav layers
     const nodeLayer = [...svg.querySelectorAll("g")].find(
         layer => layer.getAttribute("inkscape:label") === "Navigation - Nodes"
     );
@@ -26,7 +25,6 @@ async function loadNavigationData() {
     const edgeLayer = [...svg.querySelectorAll("g")].find(
         layer => layer.getAttribute("inkscape:label") === "Navigation - Edges"
     );
-
 
     // Load nodes
     if (nodeLayer) {
@@ -60,7 +58,8 @@ async function loadNavigationData() {
 
             edges.push({
                 id: id,
-                distance: path.getTotalLength() //this gives the length of the paths
+                path: path,
+                distance: path.getTotalLength() // this gives the length of the paths
             });
         });
     }
@@ -71,5 +70,71 @@ async function loadNavigationData() {
 }
 
 
-// begin loading the navig data
-loadNavigationData();
+// Find the closest position of a node on an edge path
+function findClosestPositionOnPath(path, node) {
+
+    const totalLength = path.getTotalLength();
+
+    let bestPosition = 0;
+    let bestDistance = Infinity;
+
+    const step = 5;
+
+    // Search along the path
+    for (let position = 0; position <= totalLength; position += step) {
+
+        const point = path.getPointAtLength(position);
+
+        const dx = point.x - node.x;
+        const dy = point.y - node.y;
+
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < bestDistance) {
+
+            bestDistance = distance;
+            bestPosition = position;
+        }
+    }
+
+    return {
+        position: bestPosition,
+        distance: bestDistance
+    };
+}
+
+
+// Find which nodes are on each edge
+function findNodesOnEdges() {
+
+    edges.forEach(edge => {
+
+        const connectedNodes = [];
+
+        for (const [nodeId, node] of Object.entries(nodes)) {
+
+            const result = findClosestPositionOnPath(edge.path, node);
+
+            //  if it is close, node is considered part of path
+            if (result.distance <= 10) {
+
+                connectedNodes.push({
+                    id: nodeId,
+                    position: result.position,
+                    distanceToPath: result.distance
+                });
+            }
+        }
+
+        // sort nodes in the order they show up on path
+        connectedNodes.sort((a, b) => a.position - b.position);
+
+        console.log(edge.id, connectedNodes);
+    });
+}
+
+
+// start to loading the navig data
+loadNavigationData().then(() => {
+    findNodesOnEdges();
+});
