@@ -8,8 +8,8 @@ const nodes = {};
 const edges = [];
 
 
-// Load navigation nodes from HA.svg
-async function loadNavigationNodes() {
+// Load navigation data from HA.svg
+async function loadNavigationData() {
 
     const response = await fetch("maps/HA.svg");
     const svgText = await response.text();
@@ -17,36 +17,59 @@ async function loadNavigationNodes() {
     const parser = new DOMParser();
     const svg = parser.parseFromString(svgText, "image/svg+xml");
 
+
+    // navigation layers
     const nodeLayer = [...svg.querySelectorAll("g")].find(
         layer => layer.getAttribute("inkscape:label") === "Navigation - Nodes"
     );
 
-    if (!nodeLayer) {
-        console.error("Navigation - Nodes layer not found.");
-        return;
+    const edgeLayer = [...svg.querySelectorAll("g")].find(
+        layer => layer.getAttribute("inkscape:label") === "Navigation - Edges"
+    );
+
+
+    // Load nodes
+    if (nodeLayer) {
+
+        const circles = nodeLayer.querySelectorAll("circle");
+
+        circles.forEach(circle => {
+
+            const id = circle.getAttribute("inkscape:label");
+
+            if (!id) return;
+
+            nodes[id] = {
+                x: parseFloat(circle.getAttribute("cx")),
+                y: parseFloat(circle.getAttribute("cy"))
+            };
+        });
     }
 
-    const circles = nodeLayer.querySelectorAll("circle");
 
-    circles.forEach(circle => {
+    // Load edges
+    if (edgeLayer) {
 
-        const id = circle.getAttribute("inkscape:label");
+        const paths = edgeLayer.querySelectorAll("path");
 
-        if (!id) return;
+        paths.forEach(path => {
 
-        nodes[id] = {
-            x: parseFloat(circle.getAttribute("cx")),
-            y: parseFloat(circle.getAttribute("cy"))
-        };
-    });
+            const id = path.getAttribute("inkscape:label");
+
+            if (!id) return;
+
+            edges.push({
+                id: id,
+                distance: path.getTotalLength() //this gives the length of the paths
+            });
+        });
+    }
+
 
     console.log("Navigation nodes:", nodes);
+    console.log("Navigation edges:", edges);
 }
 
 
-// Map set-up
-const map = document.getElementById("mapImage");
-
-
-// Load navigation data
-loadNavigationNodes();
+// begin loading the navig data
+loadNavigationData();
