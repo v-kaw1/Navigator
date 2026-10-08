@@ -140,10 +140,19 @@ function findNodesOnEdges() {
 
             const distance = end.position - start.position;
 
+            // forward dir
             graphEdges.push({
-                id: `${edge.id}-${i + 1}`,
+                id: `${edge.id}-${i + 1}-forward`,
                 from: start.id,
                 to: end.id,
+                distance: distance
+            });
+
+            // reverse dir
+            graphEdges.push({
+                id: `${edge.id}-${i + 1}-reverse`,
+                from: end.id,
+                to: start.id,
                 distance: distance
             });
         }
