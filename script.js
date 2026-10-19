@@ -1,42 +1,29 @@
 console.log("script loaded");
 
-// nodes
-const nodes = {};
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+// files for this floor
+const MAP_FILE = "maps/HA.svg";
+const DATA_FILE = "data/HA-F1.json";
 
 
-// edges
-const edges = [];
+// everything from the data file
+let navData = { floor: "", nodes: [], edges: [] };
 
+// nodes by id, used by dijkstra
+let nodes = {};
+
+// edges in both directions
+let graphEdges = [];
 
 // the map that is on the page
 let mapSvg = null;
 
-const SVG_NS = "http://www.w3.org/2000/svg";
 
+// Load the map (walls only) from HA.svg
+async function loadMap() {
 
-// names shown in the dropdowns (junctions are left out)
-const nodeNames = {
-    "HA-E-1": "Entrance 1",
-    "HA-E-2": "Entrance 2",
-    "HA-E-3": "Entrance 3",
-    "HA-E-4": "Entrance 4",
-    "HA-F1-L-E-1": "Library Entrance",
-    "HA-F1-SSC": "Student Success Centre",
-    "HA108": "Bookstore (HA108)",
-    "HA120": "HA120 Student & Enrolment Services",
-    "HA-F1-WS-M": "Men's Washroom",
-    "HA-F1-WS-F": "Women's Washroom",
-    "HA-F1-LIFT": "Elevator",
-    "HA-F1-STAIRS-1": "Stairs 1",
-    "HA-F1-STAIRS-2": "Stairs 2",
-    "HA-F1-STAIRS-3": "Stairs 3"
-};
-
-
-// Load navigation data from HA.svg
-async function loadNavigationData() {
-
-    const response = await fetch("maps/HA.svg");
+    const response = await fetch(MAP_FILE);
     const svgText = await response.text();
 
     const parser = new DOMParser();
@@ -46,67 +33,54 @@ async function loadNavigationData() {
     mapSvg = document.importNode(svg.documentElement, true);
     document.getElementById("map-container").appendChild(mapSvg);
 
-    // nav layers
-    const nodeLayer = [...mapSvg.querySelectorAll("g")].find(
-        layer => layer.getAttribute("inkscape:label") === "Navigation - Nodes"
-    );
+    // the old inkscape nodes and edges are not used anymore, hide them
+    [...mapSvg.querySelectorAll("g")].forEach(layer => {
 
-    const edgeLayer = [...mapSvg.querySelectorAll("g")].find(
-        layer => layer.getAttribute("inkscape:label") === "Navigation - Edges"
-    );
+        const label = layer.getAttribute("inkscape:label");
 
-    // Load nodes
-    if (nodeLayer) {
+        if (label === "Navigation - Nodes" || label === "Navigation - Edges") {
+            layer.style.display = "none";
+        }
+    });
 
-        const circles = nodeLayer.querySelectorAll("circle");
-
-        circles.forEach(circle => {
-
-            const id = circle.getAttribute("inkscape:label");
-
-            if (!id) return;
-
-            nodes[id] = {
-                x: parseFloat(circle.getAttribute("cx")),
-                y: parseFloat(circle.getAttribute("cy"))
-            };
-        });
-    }
+    // let css set the size
+    mapSvg.removeAttribute("width");
+    mapSvg.removeAttribute("height");
+}
 
 
-    // Load edges
-    if (edgeLayer) {
+// Load nodes and edges from the data file
+async function loadNavigationData() {
 
-        const paths = edgeLayer.querySelectorAll("path");
+    const response = await fetch(DATA_FILE, { cache: "no-store" });
+    navData = await response.json();
 
-        paths.forEach(path => {
+    updateGraph();
 
-            const id = path.getAttribute("inkscape:label");
-
-            if (!id) return;
-
-            edges.push({
-                id: id,
-                path: path,
-                distance: path.getTotalLength()
-            });
-        });
-
-        // hide the green edges, only the route gets shown
-        edgeLayer.style.visibility = "hidden";
-    }
+    console.log("Navigation data:", navData);
+}
 
 
-    console.log("Navigation nodes:", nodes);
-    console.log("Navigation edges:", edges);
+// rebuild nodes + graph edges after the data changes
+function updateGraph() {
+
+    nodes = {};
+
+    navData.nodes.forEach(node => {
+        nodes[node.id] = node;
+    });
+
+    graphEdges = buildGraphEdges(navData.edges);
+
+    fillDropdowns();
 }
 
 
 // zoom the map in on the nodes
 function zoomToNodes() {
 
-    const xs = Object.values(nodes).map(node => node.x);
-    const ys = Object.values(nodes).map(node => node.y);
+    const xs = navData.nodes.map(node => node.x);
+    const ys = navData.nodes.map(node => node.y);
 
     const padding = 120;
 
@@ -116,241 +90,40 @@ function zoomToNodes() {
     const height = Math.max(...ys) - Math.min(...ys) + padding * 2;
 
     mapSvg.setAttribute("viewBox", `${minX} ${minY} ${width} ${height}`);
-
-    // let css set the size
-    mapSvg.removeAttribute("width");
-    mapSvg.removeAttribute("height");
 }
 
 
-// Find the closest position of a node on an edge path
-function findClosestPositionOnPath(path, node) {
-
-    const totalLength = path.getTotalLength();
-
-    let bestPosition = 0;
-    let bestDistance = Infinity;
-
-    const step = 5;
-
-    // Search along the path
-    for (let position = 0; position <= totalLength; position += step) {
-
-        const point = path.getPointAtLength(position);
-
-        const dx = point.x - node.x;
-        const dy = point.y - node.y;
-
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < bestDistance) {
-
-            bestDistance = distance;
-            bestPosition = position;
-        }
-    }
-
-    return {
-        position: bestPosition,
-        distance: bestDistance
-    };
-}
-
-
-// Find nodes on each edge
-function findNodesOnEdges() {
-
-    const graphEdges = [];
-
-    edges.forEach(edge => {
-
-        const connectedNodes = [];
-
-        for (const [nodeId, node] of Object.entries(nodes)) {
-
-            const result = findClosestPositionOnPath(edge.path, node);
-
-            //  if it is close enough, Node is considered part of the path
-            if (result.distance <= 10) {
-
-                connectedNodes.push({
-                    id: nodeId,
-                    position: result.position,
-                    distanceToPath: result.distance
-                });
-            }
-        }
-
-        // Put nodes in the order they appear on the path
-        connectedNodes.sort((a, b) => a.position - b.position);
-
-
-        // Create graph edges between consecutive nodes
-        for (let i = 0; i < connectedNodes.length - 1; i++) {
-
-            const start = connectedNodes[i];
-            const end = connectedNodes[i + 1];
-
-            const distance = end.position - start.position;
-
-            // forward dir
-            graphEdges.push({
-                id: `${edge.id}-${i + 1}-forward`,
-                from: start.id,
-                to: end.id,
-                distance: distance,
-                path: edge.path,
-                startPosition: start.position,
-                endPosition: end.position
-            });
-
-            // reverse dir
-            graphEdges.push({
-                id: `${edge.id}-${i + 1}-reverse`,
-                from: end.id,
-                to: start.id,
-                distance: distance,
-                path: edge.path,
-                startPosition: end.position,
-                endPosition: start.position
-            });
-        }
-    });
-
-
-    console.log("Graph edges:", graphEdges);
-
-    return graphEdges;
-}
-
-
-// Find the shortest path between two nodes
-function findShortestPath(graphEdges, startNode, endNode) {
-
-    const distances = {};
-    const previous = {};
-    const unvisited = new Set(Object.keys(nodes));
-
-    // Set all distances to infinity
-    for (const nodeId of Object.keys(nodes)) {
-        distances[nodeId] = Infinity;
-        previous[nodeId] = null;
-    }
-
-    // Distance from the starting node to itself is 0
-    distances[startNode] = 0;
-
-
-    while (unvisited.size > 0) {
-
-        // Find the unvisited node with the smallest distance
-        let currentNode = null;
-        let smallestDistance = Infinity;
-
-        for (const nodeId of unvisited) {
-
-            if (distances[nodeId] < smallestDistance) {
-
-                smallestDistance = distances[nodeId];
-                currentNode = nodeId;
-            }
-        }
-
-        // Stop if there are no more reachable nodes
-        if (currentNode === null) {
-            break;
-        }
-
-        // Stop when we reach the destination
-        if (currentNode === endNode) {
-            break;
-        }
-
-        unvisited.delete(currentNode);
-
-
-        // Find all edges connected to the current node
-        const connectedEdges = graphEdges.filter(
-            edge => edge.from === currentNode
-        );
-
-
-        // Check each connected edge
-        for (const edge of connectedEdges) {
-
-            const newDistance = distances[currentNode] + edge.distance;
-
-            if (newDistance < distances[edge.to]) {
-
-                distances[edge.to] = newDistance;
-                previous[edge.to] = currentNode;
-            }
-        }
-    }
-
-
-    // Build the shortest path
-    const path = [];
-
-    let currentNode = endNode;
-
-    while (currentNode !== null) {
-
-        path.unshift(currentNode);
-
-        currentNode = previous[currentNode];
-    }
-
-
-    // Check if a path was actually found
-    if (path[0] !== startNode) {
-
-        console.log("No path found.");
-
-        return null;
-    }
-
-
-    console.log("Shortest path:", path);
-    console.log("Total distance:", distances[endNode]);
-
-    return {
-        path: path,
-        distance: distances[endNode]
-    };
-}
-
-
-// fill the from/to dropdowns
+// fill the from/to dropdowns with every node that has a name
 function fillDropdowns() {
 
     const startSelect = document.getElementById("startSelect");
     const endSelect = document.getElementById("endSelect");
 
-    // junctions are not places people pick
-    const places = Object.keys(nodes)
-        .filter(id => !id.includes("-J-"))
-        .sort((a, b) => getName(a).localeCompare(getName(b)));
+    // keep what was picked before
+    const oldStart = startSelect.value;
+    const oldEnd = endSelect.value;
 
-    places.forEach(id => {
-        startSelect.add(new Option(getName(id), id));
-        endSelect.add(new Option(getName(id), id));
+    startSelect.innerHTML = "";
+    endSelect.innerHTML = "";
+
+    const places = navData.nodes
+        .filter(node => node.name)
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+    places.forEach(node => {
+        startSelect.add(new Option(node.name, node.id));
+        endSelect.add(new Option(node.name, node.id));
     });
-}
 
-
-// name for a node, or its id if it has no name yet
-function getName(id) {
-    return nodeNames[id] || id;
+    if (nodes[oldStart]) startSelect.value = oldStart;
+    if (nodes[oldEnd]) endSelect.value = oldEnd;
 }
 
 
 // draw the route on the map
-function drawRoute(graphEdges, path) {
+function drawRoute(path) {
 
-    // remove the old route
-    const oldRoute = mapSvg.querySelector("#route-layer");
-    if (oldRoute) oldRoute.remove();
+    clearRoute();
 
     const routeLayer = document.createElementNS(SVG_NS, "g");
     routeLayer.setAttribute("id", "route-layer");
@@ -360,26 +133,13 @@ function drawRoute(graphEdges, path) {
 
     for (let i = 0; i < path.length - 1; i++) {
 
-        // the edge between these two nodes
+        // the shortest edge between these two nodes
         const edge = graphEdges
             .filter(e => e.from === path[i] && e.to === path[i + 1])
             .sort((a, b) => a.distance - b.distance)[0];
 
-        points.push(`${nodes[path[i]].x},${nodes[path[i]].y}`);
-
-        // follow the drawn edge so the line bends with the hallway
-        const step = edge.startPosition < edge.endPosition ? 2 : -2;
-        let position = edge.startPosition;
-
-        while (step > 0 ? position <= edge.endPosition : position >= edge.endPosition) {
-            const point = edge.path.getPointAtLength(position);
-            points.push(`${point.x},${point.y}`);
-            position += step;
-        }
+        edge.points.forEach(point => points.push(point.join(",")));
     }
-
-    const lastNode = nodes[path[path.length - 1]];
-    points.push(`${lastNode.x},${lastNode.y}`);
 
     // the route line
     const line = document.createElementNS(SVG_NS, "polyline");
@@ -393,7 +153,15 @@ function drawRoute(graphEdges, path) {
 
     // start and end dots
     addDot(routeLayer, nodes[path[0]], "#1a5fd1");
-    addDot(routeLayer, lastNode, "#d82828");
+    addDot(routeLayer, nodes[path[path.length - 1]], "#d82828");
+}
+
+
+// remove the route from the map
+function clearRoute() {
+
+    const oldRoute = mapSvg.querySelector("#route-layer");
+    if (oldRoute) oldRoute.remove();
 }
 
 
@@ -421,24 +189,101 @@ function showRouteInfo(result) {
         return;
     }
 
-    // only list real places, not junctions
+    // only list places with a name, not junctions
     const stops = result.path
-        .filter(id => !id.includes("-J-"))
-        .map(id => getName(id));
+        .filter(id => nodes[id].name)
+        .map(id => nodes[id].name);
 
     info.textContent =
         stops.join(" → ") + "  (" + Math.round(result.distance) + " map units)";
 }
 
 
-// start to loading the nav data
-loadNavigationData().then(() => {
+// map point (svg units) from a mouse event
+function getMapPoint(event) {
+
+    const point = mapSvg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+
+    const mapPoint = point.matrixTransform(mapSvg.getScreenCTM().inverse());
+
+    return { x: mapPoint.x, y: mapPoint.y };
+}
+
+
+// zoom with the mouse wheel
+function setUpZoom() {
+
+    mapSvg.addEventListener("wheel", event => {
+
+        event.preventDefault();
+
+        const [x, y, w, h] = mapSvg.getAttribute("viewBox").split(" ").map(Number);
+        const mouse = getMapPoint(event);
+
+        const scale = event.deltaY > 0 ? 1.15 : 1 / 1.15;
+
+        const newW = w * scale;
+        const newH = h * scale;
+        const newX = mouse.x - (mouse.x - x) * scale;
+        const newY = mouse.y - (mouse.y - y) * scale;
+
+        mapSvg.setAttribute("viewBox", `${newX} ${newY} ${newW} ${newH}`);
+
+    }, { passive: false });
+}
+
+
+// drag the map to move around
+let panStart = null;
+
+function startPan(event) {
+
+    const [x, y] = mapSvg.getAttribute("viewBox").split(" ").map(Number);
+
+    panStart = {
+        mouseX: event.clientX,
+        mouseY: event.clientY,
+        x: x,
+        y: y,
+        scale: mapSvg.getScreenCTM().a
+    };
+}
+
+function movePan(event) {
+
+    if (!panStart) return;
+
+    const [, , w, h] = mapSvg.getAttribute("viewBox").split(" ").map(Number);
+
+    // how far the mouse moved, in map units
+    const dx = (event.clientX - panStart.mouseX) / panStart.scale;
+    const dy = (event.clientY - panStart.mouseY) / panStart.scale;
+
+    mapSvg.setAttribute("viewBox", `${panStart.x - dx} ${panStart.y - dy} ${w} ${h}`);
+}
+
+function endPan() {
+    panStart = null;
+}
+
+
+// start loading everything
+async function start() {
+
+    await loadMap();
+    await loadNavigationData();
 
     zoomToNodes();
+    setUpZoom();
 
-    const graphEdges = findNodesOnEdges();
-
-    fillDropdowns();
+    // drag to move the map (when not editing)
+    mapSvg.addEventListener("mousedown", event => {
+        if (!isEditing()) startPan(event);
+    });
+    window.addEventListener("mousemove", movePan);
+    window.addEventListener("mouseup", endPan);
 
     // run the route when Go is pressed
     document.getElementById("goButton").addEventListener("click", () => {
@@ -446,13 +291,18 @@ loadNavigationData().then(() => {
         const startNode = document.getElementById("startSelect").value;
         const endNode = document.getElementById("endSelect").value;
 
-        const result = findShortestPath(graphEdges, startNode, endNode);
+        const result = findShortestPath(nodes, graphEdges, startNode, endNode);
 
         if (result) {
-            drawRoute(graphEdges, result.path);
+            drawRoute(result.path);
+        } else {
+            clearRoute();
         }
 
         showRouteInfo(result);
     });
 
-});
+    setUpEditor();
+}
+
+start();

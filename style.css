@@ -3,7 +3,8 @@ body {
     margin: 20px;
 }
 
-#controls {
+#controls,
+#editorBar {
     display: flex;
     gap: 12px;
     align-items: center;
@@ -11,9 +12,31 @@ body {
 }
 
 #controls select,
-#controls button {
+#controls button,
+#editorBar button {
     padding: 6px;
     font-size: 15px;
+}
+
+.edit-toggle {
+    margin-left: auto;
+}
+
+#editorBar {
+    margin-top: 10px;
+    padding: 8px;
+    background: #f3f3f3;
+    border: 1px solid #ccc;
+}
+
+#editorBar button.active {
+    background: #1a5fd1;
+    color: white;
+}
+
+#editStatus {
+    font-size: 14px;
+    color: #444;
 }
 
 #map-container {
@@ -25,4 +48,45 @@ body {
     display: block;
     width: 100%;
     height: auto;
+    user-select: none;
+}
+
+
+/* edit mode drawing */
+
+.edit-edge {
+    fill: none;
+    stroke: #1a5fd1;
+    stroke-width: 4;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+#edge-preview {
+    fill: none;
+    stroke: #1a5fd1;
+    stroke-width: 3;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+}
+
+.edit-node {
+    fill: #777;
+    stroke: white;
+    stroke-width: 2;
+    cursor: pointer;
+}
+
+.edit-node.place {
+    fill: #e07b00;
+}
+
+.edit-node.selected {
+    fill: #1a5fd1;
+}
+
+.edit-label {
+    font-size: 9px;
+    fill: #222;
+    pointer-events: none;
 }

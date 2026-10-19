@@ -20,13 +20,28 @@
     </label>
 
     <button id="goButton">Go</button>
+
+    <label class="edit-toggle">
+        <input type="checkbox" id="editMode"> Edit mode
+    </label>
+</div>
+
+<div id="editorBar" hidden>
+    <button data-tool="node">Add node</button>
+    <button data-tool="edge">Add edge</button>
+    <button data-tool="move">Move</button>
+    <button data-tool="delete">Delete</button>
+    <button id="saveButton">Save</button>
+    <span id="editStatus"></span>
 </div>
 
 <p id="routeInfo"></p>
 
 <div id="map-container"></div>
 
+<script src="routing.js"></script>
 <script src="script.js"></script>
+<script src="editor.js"></script>
 
 </body>
 </html>
