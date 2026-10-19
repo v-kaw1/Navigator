@@ -1,14 +1,28 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+#controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#controls select,
+#controls button {
+    padding: 6px;
+    font-size: 15px;
+}
+
 #map-container {
-    position: relative;
-    display: inline-block;
+    max-width: 900px;
+    border: 1px solid #ccc;
 }
 
-#mapImage {
+#map-container svg {
     display: block;
-}
-
-#canvasMap {
-    position: absolute;
-    top: 0;
-    left: 0;
+    width: 100%;
+    height: auto;
 }

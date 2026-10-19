@@ -10,9 +10,21 @@
 
 <h1>CUE Navigator</h1>
 
-<div id="map-container">
-    <img id="mapImage" src="maps/HA.svg" alt="Hole Academic Centre Map">
+<div id="controls">
+    <label>From
+        <select id="startSelect"></select>
+    </label>
+
+    <label>To
+        <select id="endSelect"></select>
+    </label>
+
+    <button id="goButton">Go</button>
 </div>
+
+<p id="routeInfo"></p>
+
+<div id="map-container"></div>
 
 <script src="script.js"></script>
 
