@@ -4,7 +4,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 
 // files for this floor
 const MAP_FILE = "maps/HA.svg";
-const DATA_FILE = "data/HA-F1.json";
+const DATA_FILE = "data/F1.json";
 
 
 // everything from the data file
