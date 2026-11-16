@@ -7,8 +7,8 @@ let unsavedChanges = false;
 let saveHandle = null;
 
 const toolHints = {
-    node: "Click the map to add a node (click on a blue line to split it). Click a node to rename it.",
-    edge: "Click a node to start, click the map for bends (hold Shift for straight lines), click another node to finish. Esc cancels.",
+    node: "Click the map to add a node and/or click on a blue line to split it. Click a node to rename.",
+    edge: "Click a node to start, click the map for bends and/or hold shift for straight lines, click another node to finish. Esc cancels.",
     move: "Drag a node to move it. Drag the map to move around.",
     delete: "Click a node or an edge to delete it."
 };
@@ -89,7 +89,7 @@ function dataChanged() {
 
 function onMapClick(event) {
 
-    if (!isEditing()) return;
+    if (!isEditing() || editTool !== "move" || event.button !== 0) return;
 
     const nodeEl = event.target.closest("[data-node]");
     const edgeEl = event.target.closest("[data-edge]");

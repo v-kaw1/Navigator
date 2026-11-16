@@ -33,7 +33,7 @@ async function loadMap() {
     mapSvg = document.importNode(svg.documentElement, true);
     document.getElementById("map-container").appendChild(mapSvg);
 
-    // the old inkscape nodes and edges are not used anymore, hide them
+    // the old inkscape nodes and edges are not in used anymor
     [...mapSvg.querySelectorAll("g")].forEach(layer => {
 
         const label = layer.getAttribute("inkscape:label");
@@ -43,13 +43,13 @@ async function loadMap() {
         }
     });
 
-    // let css set the size
+    // css set the size of my svg
     mapSvg.removeAttribute("width");
     mapSvg.removeAttribute("height");
 }
 
 
-// Load nodes and edges from the data file
+// Loadingg nodes and edges from the data file
 async function loadNavigationData() {
 
     const response = await fetch(DATA_FILE, { cache: "no-store" });

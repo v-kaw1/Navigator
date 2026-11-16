@@ -77,12 +77,12 @@ function findShortestPath(nodes, graphEdges, startNode, endNode) {
             }
         }
 
-        // Stop if there are no more reachable nodes
+        // Stop if no more reachable node
         if (currentNode === null) {
             break;
         }
 
-        // Stop when we reach the destination
+        // Stop when we reach the destinationn
         if (currentNode === endNode) {
             break;
         }
@@ -90,7 +90,7 @@ function findShortestPath(nodes, graphEdges, startNode, endNode) {
         unvisited.delete(currentNode);
 
 
-        // Find all edges connected to the current node
+        // find all edges connected to the current node
         const connectedEdges = graphEdges.filter(
             edge => edge.from === currentNode
         );
