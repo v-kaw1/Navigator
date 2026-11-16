@@ -85,7 +85,7 @@ function dataChanged() {
 }
 
 
-// ---------- mouse ----------
+// ---------- mouse ------
 
 function onMapClick(event) {
 
@@ -152,7 +152,7 @@ function onMouseMove(event) {
         return;
     }
 
-    // line that follows mouse while drawing an edge
+    // line follows mouse while drawing  edge
     if (edgeInProgress) {
 
         const preview = mapSvg.querySelector("#edge-preview");
@@ -175,7 +175,7 @@ function onMouseUp() {
 }
 
 
-// with shift held, line up with the last point (straight hallways)
+// hold shift, line up with the last point 
 function snapPoint(point, shift) {
 
     let x = round(point.x);
@@ -215,6 +215,11 @@ function addNode(point) {
 
     const name = prompt("Name for the dropdown (leave empty for a junction):", "");
     if (name === null) return;
+    
+    const type = prompt("Type (washroom, elevator, stairs, or leave empty):", "");
+    if (type === null) return;
+
+
 
     // if the click was on an edge, put the node on it and split the edge
     const hit = findEdgeNear(point, 8);
@@ -225,6 +230,7 @@ function addNode(point) {
         x: round(hit ? hit.x : point.x),
         y: round(hit ? hit.y : point.y)
     };
+    if (type.trim()) node.type = type.trim().toLowerCase();
 
     navData.nodes.push(node);
 
@@ -302,6 +308,8 @@ function editNode(id) {
 
     const name = prompt("Name for the dropdown (leave empty for a junction):", node.name);
     if (name === null) return;
+    const type = prompt("Type (washroom, elevator, stairs, or leave empty):", node.type || "");
+    if (type === null) return;
 
     const cleanId = newId.trim();
 
@@ -321,6 +329,11 @@ function editNode(id) {
     }
 
     node.name = name.trim();
+    if (type.trim()) {
+        node.type = type.trim().toLowerCase();
+    } else {
+        delete node.type;
+    }
 
     dataChanged();
 }

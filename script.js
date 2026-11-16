@@ -278,9 +278,15 @@ async function start() {
     zoomToNodes();
     setUpZoom();
 
-    // drag to move the map (when not editing)
+    // middle click always pans, left click pans when not editing
     mapSvg.addEventListener("mousedown", event => {
-        if (!isEditing()) startPan(event);
+
+        if (event.button === 1) {
+            event.preventDefault();
+            startPan(event);
+        } else if (event.button === 0 && !isEditing()) {
+            startPan(event);
+        }
     });
     window.addEventListener("mousemove", movePan);
     window.addEventListener("mouseup", endPan);
@@ -300,6 +306,24 @@ async function start() {
         }
 
         showRouteInfo(result);
+    });
+
+    // nearest washroom / elevator / stairs from the "From" place
+    document.querySelectorAll(".nearest-btn").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const startNode = document.getElementById("startSelect").value;
+            const result = findNearest(nodes, graphEdges, startNode, button.dataset.type);
+
+            if (result) {
+                drawRoute(result.path);
+            } else {
+                clearRoute();
+            }
+
+            showRouteInfo(result);
+        });
     });
 
     setUpEditor();

@@ -52,8 +52,19 @@ body {
     user-select: none;
 }
 
+#nearest {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 10px;
+}
 
-/* edit mode drawing */
+#nearest button {
+    padding: 6px;
+    font-size: 15px;
+}
+
+/* edit mode drawing stufff*/
 
 .edit-edge {
     fill: none;

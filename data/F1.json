@@ -82,6 +82,7 @@
     {
       "id": "HA-F1-LIFT",
       "name": "Elevator",
+      "type": "elevator",
       "x": 2319.9,
       "y": 1606.9
     },
@@ -94,18 +95,21 @@
     {
       "id": "HA-F1-STAIRS-1",
       "name": "Stairs",
+      "type": "stairs",
       "x": 2346.2,
       "y": 1353.2
     },
     {
       "id": "HA-F1-STAIRS-2",
       "name": "Stairs",
+      "type": "stairs",
       "x": 2831.2,
       "y": 1514.6
     },
     {
       "id": "HA-F1-STAIRS-3",
       "name": "Stairs",
+      "type": "stairs",
       "x": 2830.7,
       "y": 1709.7
     },
@@ -118,12 +122,14 @@
     {
       "id": "HA-F1-WS-F",
       "name": "Women's Washroom",
+      "type": "washroom",
       "x": 2333,
       "y": 1664
     },
     {
       "id": "HA-F1-WS-M",
       "name": "Men's Washroom",
+      "type": "washroom",
       "x": 2332.4,
       "y": 1694.9
     },

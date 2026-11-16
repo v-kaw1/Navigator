@@ -52,19 +52,19 @@ function findShortestPath(nodes, graphEdges, startNode, endNode) {
     const previous = {};
     const unvisited = new Set(Object.keys(nodes));
 
-    // Set all distances to infinity
+    // set all distances to infinity
     for (const nodeId of Object.keys(nodes)) {
         distances[nodeId] = Infinity;
         previous[nodeId] = null;
     }
 
-    // Distance from the starting node to itself is 0
+    // distance from the starting node to itself is 0
     distances[startNode] = 0;
 
 
     while (unvisited.size > 0) {
 
-        // Find the unvisited node with the smallest distance
+        // Find unvisited node with the smallest distance
         let currentNode = null;
         let smallestDistance = Infinity;
 
@@ -82,7 +82,7 @@ function findShortestPath(nodes, graphEdges, startNode, endNode) {
             break;
         }
 
-        // Stop when we reach the destinationn
+        // Stop when reached the destinationn
         if (currentNode === endNode) {
             break;
         }
@@ -110,7 +110,7 @@ function findShortestPath(nodes, graphEdges, startNode, endNode) {
     }
 
 
-    // Build the shortest path
+    // Build  shortest path
     const path = [];
 
     let currentNode = endNode;
@@ -123,7 +123,7 @@ function findShortestPath(nodes, graphEdges, startNode, endNode) {
     }
 
 
-    // Check if a path was actually found
+    // Check if a path  actually found
     if (path[0] !== startNode) {
 
         console.log("No path found.");
@@ -139,4 +139,23 @@ function findShortestPath(nodes, graphEdges, startNode, endNode) {
         path: path,
         distance: distances[endNode]
     };
+}
+
+// closest node of a type by walking distance
+function findNearest(nodes, graphEdges, startNode, type) {
+
+    let best = null;
+
+    Object.values(nodes)
+        .filter(node => node.type === type && node.id !== startNode)
+        .forEach(node => {
+
+            const result = findShortestPath(nodes, graphEdges, startNode, node.id);
+
+            if (result && (!best || result.distance < best.distance)) {
+                best = result;
+            }
+        });
+
+    return best;
 }
