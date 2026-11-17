@@ -110,7 +110,7 @@ function fillDropdowns() {
     const places = [];
 
     navData.nodes
-        .filter(node => node.name)
+        .filter(node => node.name && !["washroom", "elevator", "stairs"].includes(node.type))
         .forEach(node => {
             const labels = node.rooms ? node.rooms : [node.name];
             labels.forEach(label => places.push({ label: label, id: node.id }));
