@@ -275,6 +275,90 @@ function movePan(event) {
 function endPan() {
     panStart = null;
 }
+// phone: drag and pinch zoom
+function setUpTouch() {
+
+    let pinchStart = null;
+
+    mapSvg.addEventListener("touchstart", event => {
+
+        // one finger drag
+        if (event.touches.length === 1) {
+            startPan(event.touches[0]);
+        }
+
+        // two finger zoom
+        if (event.touches.length === 2) {
+
+            endPan();
+
+            const [x, y, w, h] = mapSvg.getAttribute("viewBox").split(" ").map(Number);
+
+            pinchStart = {
+                distance: touchDistance(event.touches),
+                viewBox: { x: x, y: y, w: w, h: h },
+                centre: getMapPoint(touchCentre(event.touches))
+            };
+        }
+
+    }, { passive: false });
+
+    mapSvg.addEventListener("touchmove", event => {
+
+        // stop page scroll
+        event.preventDefault();
+
+        if (event.touches.length === 1 && panStart) {
+            movePan(event.touches[0]);
+        }
+
+        if (event.touches.length === 2 && pinchStart) {
+
+            const scale = pinchStart.distance / touchDistance(event.touches);
+            const box = pinchStart.viewBox;
+            const centre = pinchStart.centre;
+
+            const newW = box.w * scale;
+            const newH = box.h * scale;
+            const newX = centre.x - (centre.x - box.x) * scale;
+            const newY = centre.y - (centre.y - box.y) * scale;
+
+            mapSvg.setAttribute("viewBox", `${newX} ${newY} ${newW} ${newH}`);
+        }
+
+    }, { passive: false });
+
+    mapSvg.addEventListener("touchend", event => {
+
+        // fingers lifted
+        if (event.touches.length === 0) {
+            endPan();
+            pinchStart = null;
+        }
+
+        // back to one finger, keep dragging
+        if (event.touches.length === 1) {
+            pinchStart = null;
+            startPan(event.touches[0]);
+        }
+    });
+}
+
+// gap between fingers
+function touchDistance(touches) {
+    return Math.hypot(
+        touches[0].clientX - touches[1].clientX,
+        touches[0].clientY - touches[1].clientY
+    );
+}
+
+// midpoint of fingers
+function touchCentre(touches) {
+    return {
+        clientX: (touches[0].clientX + touches[1].clientX) / 2,
+        clientY: (touches[0].clientY + touches[1].clientY) / 2
+    };
+}
 
 
 // start loading everything
@@ -285,6 +369,7 @@ async function start() {
 
     zoomToNodes();
     setUpZoom();
+    setUpTouch();
 
     // middle click always pans, left click pans when not editing
     mapSvg.addEventListener("mousedown", event => {
