@@ -89,7 +89,7 @@ function dataChanged() {
 
 function onMapClick(event) {
 
-    if (!isEditing() || editTool !== "move" || event.button !== 0) return;
+    if (!isEditing()) return;
 
     const nodeEl = event.target.closest("[data-node]");
     const edgeEl = event.target.closest("[data-edge]");
@@ -127,7 +127,7 @@ function onMapClick(event) {
 
 function onMapMouseDown(event) {
 
-    if (!isEditing() || editTool !== "move") return;
+    if (!isEditing() || editTool !== "move" || event.button !== 0) return;
 
     const nodeEl = event.target.closest("[data-node]");
 
