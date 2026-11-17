@@ -106,13 +106,21 @@ function fillDropdowns() {
     startSelect.innerHTML = "";
     endSelect.innerHTML = "";
 
-    const places = navData.nodes
-        .filter(node => node.name)
-        .sort((a, b) => a.name.localeCompare(b.name));
+        // for rooms that share same entrance/area and are super close together
+    const places = [];
 
-    places.forEach(node => {
-        startSelect.add(new Option(node.name, node.id));
-        endSelect.add(new Option(node.name, node.id));
+    navData.nodes
+        .filter(node => node.name)
+        .forEach(node => {
+            const labels = node.rooms ? node.rooms : [node.name];
+            labels.forEach(label => places.push({ label: label, id: node.id }));
+        });
+
+    places.sort((a, b) => a.label.localeCompare(b.label));
+
+    places.forEach(place => {
+        startSelect.add(new Option(place.label, place.id));
+        endSelect.add(new Option(place.label, place.id));
     });
 
     if (nodes[oldStart]) startSelect.value = oldStart;
