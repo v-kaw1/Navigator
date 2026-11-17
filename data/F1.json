@@ -446,6 +446,215 @@
       "name": "",
       "x": 2998.8,
       "y": 1046.9
+    },
+    {
+      "id": "AL-F1-E-2",
+      "name": "Alumni Hall pedway entrance",
+      "x": 1502.7,
+      "y": 1943.3
+    },
+    {
+      "id": "AL-F1-LIFT-1",
+      "name": "Elevator",
+      "x": 1460,
+      "y": 2036,
+      "type": "elevator"
+    },
+    {
+      "id": "AL-F1-STAIRS-3",
+      "name": "stairs",
+      "x": 1455.6,
+      "y": 1909.3,
+      "type": "stairs"
+    },
+    {
+      "id": "AL-F1-E-WEST-1",
+      "name": "Alumni Hall - Braaskma Entrance",
+      "x": 1347.7,
+      "y": 2049.7
+    },
+    {
+      "id": "CM-F1-STAIRS-2",
+      "name": "stairs to student commons",
+      "x": 1451.9,
+      "y": 2225.1,
+      "type": "stairs"
+    },
+    {
+      "id": "CM-F1-STAIRS-3",
+      "name": "Stairs to student commons",
+      "x": 1579.7,
+      "y": 2387,
+      "type": "stairs"
+    },
+    {
+      "id": "MZ-F1-STAIRS-1",
+      "name": "stairs to schwermann classes",
+      "x": 2096.2,
+      "y": 2344,
+      "type": "stairs"
+    },
+    {
+      "id": "SH-F1-E-2",
+      "name": "Schwermann entrance From Tegler - 2",
+      "x": 2128.8,
+      "y": 2365.9
+    },
+    {
+      "id": "SH-F1-E-1",
+      "name": "Schwermann Entrance from Tegler - 1",
+      "x": 2340.1,
+      "y": 2365.7
+    },
+    {
+      "id": "SH-F1-E-EAST",
+      "name": "Schwermann entrance from Founders hall",
+      "x": 2446.4,
+      "y": 2353.2
+    },
+    {
+      "id": "SH-F1-STAIRS-1",
+      "name": "stairs",
+      "x": 2373.8,
+      "y": 2343.7,
+      "type": "stairs"
+    },
+    {
+      "id": "SH-PRAYER",
+      "name": "Prayer Room",
+      "x": 2237.1,
+      "y": 2365.9
+    },
+    {
+      "id": "SH-F1-E-3",
+      "name": "Schwermann entrance from Tegler - 3",
+      "x": 1948.8,
+      "y": 2365.4
+    },
+    {
+      "id": "S201",
+      "name": "Glass Lounge - S201",
+      "x": 1945.2,
+      "y": 2414.7
+    },
+    {
+      "id": "S202",
+      "name": "S202",
+      "x": 2068.3,
+      "y": 2416.1
+    },
+    {
+      "id": "S204",
+      "name": "S204",
+      "x": 2165.9,
+      "y": 2414.6
+    },
+    {
+      "id": "SH-F1-E-South",
+      "name": "Schwermann Main (South) Entrance",
+      "x": 2239.2,
+      "y": 2493.6
+    },
+    {
+      "id": "S206",
+      "name": "S206",
+      "x": 2284.8,
+      "y": 2415.4
+    },
+    {
+      "id": "SH-F1-LIFT-1",
+      "name": "elevator",
+      "x": 2165.3,
+      "y": 2365.6,
+      "type": "elevator"
+    },
+    {
+      "id": "SH-F1-WS-F-1",
+      "name": "Washrooms",
+      "x": 1775.2,
+      "y": 2417.6,
+      "type": "washroom"
+    },
+    {
+      "id": "SH-F1-WS-M-1",
+      "name": "washrooms",
+      "x": 1759.9,
+      "y": 2514.5,
+      "type": "washroom"
+    },
+    {
+      "id": "SH-F1-STAIRS-3",
+      "name": "stairs",
+      "x": 1667.3,
+      "y": 2358.5,
+      "type": "stairs"
+    },
+    {
+      "id": "SH-F1-STAIRS-2",
+      "name": "stairs",
+      "x": 1682.4,
+      "y": 2445.7,
+      "type": "stairs"
+    },
+    {
+      "id": "G204",
+      "name": "G204",
+      "x": 1693.5,
+      "y": 2501
+    },
+    {
+      "id": "G207",
+      "name": "G207",
+      "x": 1740.8,
+      "y": 2535
+    },
+    {
+      "id": "G205",
+      "name": "G205",
+      "x": 1691.8,
+      "y": 2584.8
+    },
+    {
+      "id": "G209",
+      "name": "G209",
+      "x": 1740.6,
+      "y": 2593
+    },
+    {
+      "id": "G211",
+      "name": "G211",
+      "x": 1740.6,
+      "y": 2641.2
+    },
+    {
+      "id": "G210",
+      "name": "G210",
+      "x": 1692.3,
+      "y": 2671.5
+    },
+    {
+      "id": "G212",
+      "name": "G212",
+      "x": 1691.7,
+      "y": 2710
+    },
+    {
+      "id": "G214",
+      "name": "G214",
+      "x": 1692.3,
+      "y": 2780.7
+    },
+    {
+      "id": "CM-F1-E-WEST",
+      "name": "Student Common Entrance West",
+      "x": 1525.1,
+      "y": 2479.8
+    },
+    {
+      "id": "AW-F1-E-1",
+      "name": "AW center entrance",
+      "x": 1547.7,
+      "y": 2498.2
     }
   ],
   "edges": [
