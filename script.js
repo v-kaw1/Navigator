@@ -461,9 +461,15 @@ function setUpTapToGo() {
         document.getElementById("goButton").click();
     });
 
-    // next tap sets where you are
+       // next tap sets where we are
     document.getElementById("setHereButton").addEventListener("click", () => {
         settingStart = true;
+
+        //  removing the old  route and marker
+        clearRoute();
+        const oldMarker = mapSvg.querySelector("#here-layer");
+        if (oldMarker) oldMarker.remove();
+
         document.getElementById("routeInfo").textContent = "Tap the map where you are.";
     });
 }
