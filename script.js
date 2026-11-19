@@ -105,6 +105,9 @@ function fillDropdowns() {
 
     startSelect.innerHTML = "";
     endSelect.innerHTML = "";
+    // nothing is choosen until the user chooses
+    startSelect.add(new Option("Choose a place...", ""));
+    endSelect.add(new Option("Choose a place...", ""));
 
     // for rooms that share same entrance/area and are super close together
     const places = [];
@@ -426,7 +429,7 @@ function setUpTapToGo() {
         let best = null;
         let bestDistance = 100;
 
-        const places = [...endSelect.options].map(option => nodes[option.value]);
+        const places = [...endSelect.options].filter(option => option.value).map(option => nodes[option.value]);
         Object.values(nodes).forEach(node => {
             if (node.type) places.push(node);
         });
@@ -446,7 +449,13 @@ function setUpTapToGo() {
             return;
         }
 
-             // this tap is where you are
+        // no location choosen yet, so ask for one 1st
+        if (!document.getElementById("startSelect").value) {
+            document.getElementById("routeInfo").textContent = "Tap Set my location first, then tap where you want to go.";
+            return;
+        }
+
+        // this tap is where you are
         if (settingStart) {
             pickPlace(document.getElementById("startSelect"), best);
 
@@ -461,7 +470,7 @@ function setUpTapToGo() {
         document.getElementById("goButton").click();
     });
 
-       // next tap sets where we are
+    // next tap sets where we are
     document.getElementById("setHereButton").addEventListener("click", () => {
         settingStart = true;
 
@@ -502,6 +511,11 @@ async function start() {
 
         const startNode = document.getElementById("startSelect").value;
         const endNode = document.getElementById("endSelect").value;
+        // need both places picked
+        if (!startNode || !endNode) {
+            document.getElementById("routeInfo").textContent = "Pick where you are and where you want to go.";
+            return;
+        }
 
         const result = findShortestPath(nodes, graphEdges, startNode, endNode);
 
@@ -520,6 +534,10 @@ async function start() {
         button.addEventListener("click", () => {
 
             const startNode = document.getElementById("startSelect").value;
+            if (!startNode) {
+                document.getElementById("routeInfo").textContent = "Tap Set my location first.";
+                return;
+            }
             const result = findNearest(nodes, graphEdges, startNode, button.dataset.type);
 
             if (result) {
