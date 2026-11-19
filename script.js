@@ -379,6 +379,26 @@ function touchCentre(touches) {
         clientY: (touches[0].clientY + touches[1].clientY) / 2
     };
 }
+
+
+// pick a place in a dropdown, will add it if it isn't listed (likewashrooms, stairs, elevators)
+function pickPlace(select, node) {
+
+    // remove the last temporary one
+    const old = select.querySelector("option[data-temp]");
+    if (old) old.remove();
+
+    // add if the dropdown don't got it
+    if (![...select.options].some(option => option.value === node.id)) {
+        const option = document.createElement("option");
+        option.value = node.id;
+        option.textContent = node.name;
+        option.dataset.temp = "true";
+        select.appendChild(option);
+    }
+
+    select.value = node.id;
+}
 // tap the map to pick where to go, or set where you are
 function setUpTapToGo() {
 
@@ -406,9 +426,13 @@ function setUpTapToGo() {
         let best = null;
         let bestDistance = 100;
 
-        [...endSelect.options].forEach(option => {
+        const places = [...endSelect.options].map(option => nodes[option.value]);
+        Object.values(nodes).forEach(node => {
+            if (node.type) places.push(node);
+        });
 
-            const node = nodes[option.value];
+        places.forEach(node => {
+
             const distance = Math.hypot(node.x - point.x, node.y - point.y);
 
             if (distance < bestDistance) {
@@ -424,7 +448,7 @@ function setUpTapToGo() {
 
              // this tap is where you are
         if (settingStart) {
-            document.getElementById("startSelect").value = best.id;
+            pickPlace(document.getElementById("startSelect"), best);
 
             // mark it and ask for the destination
             showHereMarker(best);
@@ -433,7 +457,7 @@ function setUpTapToGo() {
             return;
         }
         // this tap is where to go
-        endSelect.value = best.id;
+        pickPlace(endSelect, best);
         document.getElementById("goButton").click();
     });
 
