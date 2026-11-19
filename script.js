@@ -106,7 +106,7 @@ function fillDropdowns() {
     startSelect.innerHTML = "";
     endSelect.innerHTML = "";
 
-        // for rooms that share same entrance/area and are super close together
+    // for rooms that share same entrance/area and are super close together
     const places = [];
 
     navData.nodes
@@ -185,7 +185,31 @@ function addDot(layer, node, colour) {
     dot.setAttribute("stroke-width", "3");
     layer.appendChild(dot);
 }
+// show a marker where you are
+function showHereMarker(node) {
 
+    // remove the old marker
+    const oldMarker = mapSvg.querySelector("#here-layer");
+    if (oldMarker) oldMarker.remove();
+
+    // its own layer so the route doesn't wipe it
+    const layer = document.createElementNS(SVG_NS, "g");
+    layer.setAttribute("id", "here-layer");
+    mapSvg.appendChild(layer);
+
+    // the ring around the dot
+    const ring = document.createElementNS(SVG_NS, "circle");
+    ring.setAttribute("cx", node.x);
+    ring.setAttribute("cy", node.y);
+    ring.setAttribute("r", "18");
+    ring.setAttribute("fill", "rgba(26, 95, 209, 0.25)");
+    ring.setAttribute("stroke", "#1a5fd1");
+    ring.setAttribute("stroke-width", "3");
+    layer.appendChild(ring);
+
+    // the dot in the middle
+    addDot(layer, node, "#1a5fd1");
+}
 
 // show the route as text under the dropdowns
 function showRouteInfo(result) {
@@ -393,16 +417,21 @@ function setUpTapToGo() {
             }
         });
 
-        if (!best) return;
-
-        // this tap is where you are
-        if (settingStart) {
-            document.getElementById("startSelect").value = best.id;
-            document.getElementById("routeInfo").textContent = "You are at " + best.name + ".";
-            settingStart = false;
+        if (!best) {
+            document.getElementById("routeInfo").textContent = "No place close to there. Tap nearer a room or entrance.";
             return;
         }
 
+             // this tap is where you are
+        if (settingStart) {
+            document.getElementById("startSelect").value = best.id;
+
+            // mark it and ask for the destination
+            showHereMarker(best);
+            document.getElementById("routeInfo").textContent = "You are at " + best.name + ". Now tap where you want to go.";
+            settingStart = false;
+            return;
+        }
         // this tap is where to go
         endSelect.value = best.id;
         document.getElementById("goButton").click();
