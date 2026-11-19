@@ -2,55 +2,55 @@
   "floor": "HA-F1",
   "nodes": [
     {
-      "id": "HA-E-1",
+      "id": "HA-F1-ENT-1",
       "name": "Main Entrance",
       "x": 2324.9,
       "y": 1500.1
     },
     {
-      "id": "HA-F1-E-East",
+      "id": "HA-F1-ENT-2",
       "name": "East Entrance",
       "x": 2851.6,
       "y": 1296.2
     },
     {
-      "id": "HA-F1-E-South",
+      "id": "HA-F1-ENT-3",
       "name": "South Entrance",
       "x": 2779.9,
       "y": 1813.5
     },
     {
-      "id": "HA-F1-E-West",
+      "id": "HA-F1-ENT-4",
       "name": "West Entrance",
       "x": 2754.9,
       "y": 1297.2
     },
     {
-      "id": "HA-F1-J-0",
+      "id": "HA-F1-J-1",
       "name": "",
       "x": 2353.6,
       "y": 1566.3
     },
     {
-      "id": "HA-F1-J-1",
+      "id": "HA-F1-J-2",
       "name": "",
       "x": 2521.2,
       "y": 1607.8
     },
     {
-      "id": "HA-F1-J-2",
+      "id": "HA-F1-J-3",
       "name": "",
       "x": 2778.2,
       "y": 1608.2
     },
     {
-      "id": "HA-F1-J-3",
+      "id": "HA-F1-J-4",
       "name": "",
       "x": 2779.2,
       "y": 1515.2
     },
     {
-      "id": "HA-F1-J-4",
+      "id": "HA-F1-J-5",
       "name": "",
       "x": 2779.7,
       "y": 1709.9
@@ -74,13 +74,13 @@
       "y": 1606.2
     },
     {
-      "id": "HA-F1-L-E-1",
+      "id": "HA-F1-ENT-5",
       "name": "Library Entrance",
       "x": 2803.3,
       "y": 1208.9
     },
     {
-      "id": "HA-F1-LIFT",
+      "id": "HA-F1-LIFT-1",
       "name": "Elevator",
       "type": "elevator",
       "x": 2319.9,
@@ -114,7 +114,7 @@
       "y": 1709.7
     },
     {
-      "id": "HA-F1-Tegler",
+      "id": "HA-F1-LINK-1",
       "name": "To Tegler Hall",
       "x": 2347.2,
       "y": 1804.2
@@ -176,7 +176,7 @@
       "y": 1943
     },
     {
-      "id": "AL-F1-A201",
+      "id": "A201",
       "name": "A201",
       "x": 1690,
       "y": 1840
@@ -188,7 +188,7 @@
       "y": 1943
     },
     {
-      "id": "AL-F1-A202",
+      "id": "A202",
       "name": "A202",
       "x": 1562.6,
       "y": 1984.2
@@ -222,19 +222,19 @@
       "type": "stairs"
     },
     {
-      "id": "AL-F1-A205",
+      "id": "A205",
       "name": "A205",
       "x": 1857,
       "y": 1905
     },
     {
-      "id": "AL-F1-A208",
+      "id": "A208",
       "name": "A208 (Bolt News)",
       "x": 1829,
       "y": 1985
     },
     {
-      "id": "AL-F1-A207",
+      "id": "A207",
       "name": "A207",
       "x": 2004,
       "y": 1915
@@ -252,19 +252,19 @@
       "y": 1886.7
     },
     {
-      "id": "TG-F1-E-North",
+      "id": "TG-F1-ENT-1",
       "name": "Tegler North Entrance",
       "x": 2086,
       "y": 1825
     },
     {
-      "id": "TG-F1-E-East",
+      "id": "TG-F1-ENT-2",
       "name": "Tegler East Entrance (to Founders Hall)",
       "x": 2395,
       "y": 1880
     },
     {
-      "id": "TG-F1-RAMP",
+      "id": "TG-F1-RAMP-1",
       "name": "Ramp (down to lower level)",
       "x": 2423.1,
       "y": 1959.8,
@@ -316,7 +316,7 @@
       "y": 2224.1
     },
     {
-      "id": "AG-F1-WS",
+      "id": "AG-F1-WS-1",
       "name": "Washrooms",
       "x": 2785.9,
       "y": 1074.8,
@@ -341,7 +341,7 @@
       "y": 985.4
     },
     {
-      "id": "IT-HELPDESK",
+      "id": "L-ITHELP",
       "name": "IT Helpdesk / Writing Centre",
       "x": 2898.2,
       "y": 947.4,
@@ -448,7 +448,7 @@
       "y": 1046.9
     },
     {
-      "id": "AL-F1-E-2",
+      "id": "AL-F1-ENT-1",
       "name": "Alumni Hall pedway entrance",
       "x": 1502.7,
       "y": 1943.3
@@ -462,28 +462,28 @@
     },
     {
       "id": "AL-F1-STAIRS-3",
-      "name": "stairs",
+      "name": "Stairs",
       "x": 1455.6,
       "y": 1909.3,
       "type": "stairs",
       "goes": "up"
     },
     {
-      "id": "AL-F1-E-WEST-1",
+      "id": "AL-F1-ENT-2",
       "name": "Alumni Hall - Braaskma Entrance",
       "x": 1347.7,
       "y": 2049.7
     },
     {
-      "id": "CM-F1-STAIRS-2",
-      "name": "stairs to student commons",
+      "id": "CM-F1-STAIRS-1",
+      "name": "Stairs to student commons",
       "x": 1451.9,
       "y": 2225.1,
       "type": "stairs",
       "goes": "up"
     },
     {
-      "id": "CM-F1-STAIRS-3",
+      "id": "CM-F1-STAIRS-2",
       "name": "Stairs to student commons",
       "x": 1582.1,
       "y": 2391.5,
@@ -492,32 +492,32 @@
     },
     {
       "id": "MZ-F1-STAIRS-1",
-      "name": "stairs to schwermann classes",
+      "name": "Stairs to schwermann classes",
       "x": 2104.3,
       "y": 2342.1,
       "type": "stairs"
     },
     {
-      "id": "SH-F1-E-2",
+      "id": "SH-F1-ENT-1",
       "name": "Schwermann entrance From Tegler - 2",
       "x": 2128.2,
       "y": 2363.9
     },
     {
-      "id": "SH-F1-E-1",
+      "id": "SH-F1-ENT-2",
       "name": "Schwermann Entrance from Tegler - 1",
       "x": 2340.1,
       "y": 2365.7
     },
     {
-      "id": "SH-F1-E-EAST",
+      "id": "SH-F1-ENT-3",
       "name": "Schwermann entrance from Founders hall",
       "x": 2446.4,
       "y": 2353.2
     },
     {
       "id": "SH-F1-STAIRS-1",
-      "name": "stairs",
+      "name": "Stairs",
       "x": 2373.8,
       "y": 2343.7,
       "type": "stairs"
@@ -529,7 +529,7 @@
       "y": 2365.9
     },
     {
-      "id": "SH-F1-E-3",
+      "id": "SH-F1-ENT-4",
       "name": "Schwermann entrance from Tegler - 3",
       "x": 1948.8,
       "y": 2365.4
@@ -553,7 +553,7 @@
       "y": 2414.6
     },
     {
-      "id": "SH-F1-E-South",
+      "id": "SH-F1-ENT-5",
       "name": "Schwermann Main (South) Entrance",
       "x": 2239.2,
       "y": 2493.6
@@ -566,7 +566,7 @@
     },
     {
       "id": "SH-F1-LIFT-1",
-      "name": "elevator",
+      "name": "Elevator",
       "x": 2165.3,
       "y": 2365.6,
       "type": "elevator"
@@ -579,16 +579,16 @@
       "type": "washroom"
     },
     {
-      "id": "SH-F1-STAIRS-3",
-      "name": "stairs",
+      "id": "SH-F1-STAIRS-2",
+      "name": "Stairs",
       "x": 1681.8,
       "y": 2359.5,
       "type": "stairs",
       "goes": "up"
     },
     {
-      "id": "SH-F1-STAIRS-2",
-      "name": "stairs",
+      "id": "SH-F1-STAIRS-3",
+      "name": "Stairs",
       "x": 1683.6,
       "y": 2446.9,
       "type": "stairs",
@@ -657,13 +657,13 @@
       "y": 2780.7
     },
     {
-      "id": "CM-F1-E-WEST",
+      "id": "CM-F1-ENT-1",
       "name": "Student Common Entrance West",
       "x": 1525.1,
       "y": 2479.8
     },
     {
-      "id": "AW-F1-E-1",
+      "id": "AW-F1-ENT-1",
       "name": "AW center entrance",
       "x": 1547.7,
       "y": 2498.2
@@ -675,43 +675,43 @@
       "y": 2392
     },
     {
-      "id": "GH-F1-J-4",
+      "id": "GH-F1-J-2",
       "name": "",
       "x": 1717,
       "y": 2501
     },
     {
-      "id": "GH-F1-J-5",
+      "id": "GH-F1-J-3",
       "name": "",
       "x": 1717,
       "y": 2535
     },
     {
-      "id": "GH-F1-J-6",
+      "id": "GH-F1-J-4",
       "name": "",
       "x": 1717,
       "y": 2589
     },
     {
-      "id": "GH-F1-J-7",
+      "id": "GH-F1-J-5",
       "name": "",
       "x": 1717,
       "y": 2641
     },
     {
-      "id": "GH-F1-J-8",
+      "id": "GH-F1-J-6",
       "name": "",
       "x": 1717,
       "y": 2671.5
     },
     {
-      "id": "GH-F1-J-9",
+      "id": "GH-F1-J-7",
       "name": "",
       "x": 1717,
       "y": 2710
     },
     {
-      "id": "GH-F1-J-10",
+      "id": "GH-F1-J-8",
       "name": "",
       "x": 1717,
       "y": 2780.7
@@ -759,115 +759,115 @@
       "y": 2391
     },
     {
-      "id": "G-F1-J1",
+      "id": "GH-F1-J-9",
       "name": "",
       "x": 1774.9,
       "y": 2391.7
     },
     {
-      "id": "MZ-F1-J-0",
+      "id": "MZ-F1-J-3",
       "name": "",
       "x": 2126.1,
       "y": 2308.3
     },
     {
-      "id": "A-F1-J-0",
+      "id": "AL-F1-J-7",
       "name": "",
       "x": 1466.2,
       "y": 1944.4
     },
     {
-      "id": "A-F1-J-2",
+      "id": "AL-F1-J-8",
       "name": "",
       "x": 1391.1,
       "y": 2026.7
     },
     {
-      "id": "CM-F1-E-0",
+      "id": "CM-F1-ENT-2",
       "name": "Student Common main floor Entrance",
       "x": 1390.3,
       "y": 2134.6
     },
     {
-      "id": "CM-F1-J-0",
+      "id": "CM-F1-J-2",
       "name": "",
       "x": 1390.9,
       "y": 2225.1
     },
     {
-      "id": "AWC-F1-J1",
+      "id": "AW-F1-J-1",
       "name": "",
       "x": 1582.1,
       "y": 2442.6
     },
     {
-      "id": "G-F1-J0",
+      "id": "GH-F1-J-10",
       "name": "",
       "x": 1684.2,
       "y": 2410.6
     },
     {
-      "id": "CM-F1-J-2",
+      "id": "CM-F1-J-3",
       "name": "",
       "x": 1759.5,
       "y": 2221.6
     },
     {
-      "id": "A-F1-J-3",
+      "id": "AL-F1-J-9",
       "name": "",
       "x": 1390.1,
       "y": 2090.2
     },
     {
-      "id": "T-F1-J-0",
+      "id": "TG-F1-J-3",
       "name": "",
       "x": 2351.1,
       "y": 1959.3
     },
     {
-      "id": "T-F1-J1",
+      "id": "TG-F1-J-4",
       "name": "",
       "x": 2347.8,
       "y": 1843.4
     },
     {
-      "id": "T-F1-J-2",
+      "id": "TG-F1-J-5",
       "name": "",
       "x": 2222.6,
       "y": 2031.4
     },
     {
-      "id": "T-F1-J3",
+      "id": "TG-F1-J-6",
       "name": "",
       "x": 2343.6,
       "y": 1877.4
     },
     {
-      "id": "T-F1-J4",
+      "id": "TG-F1-J-7",
       "name": "",
       "x": 2219.4,
       "y": 1953.3
     },
     {
-      "id": "T-F1-J5",
+      "id": "TG-F1-J-8",
       "name": "",
       "x": 2087.9,
       "y": 1879.8
     },
     {
-      "id": "CM-F1-J3",
+      "id": "CM-F1-J-4",
       "name": "",
       "x": 1959.7,
       "y": 2236.6
     },
     {
-      "id": "MZ-F1-J3",
+      "id": "MZ-F1-J-4",
       "name": "",
       "x": 2120,
       "y": 2189.7
     },
     {
-      "id": "MZ-F1-J4",
+      "id": "MZ-F1-J-5",
       "name": "",
       "x": 2342.1,
       "y": 2339.7
@@ -876,7 +876,7 @@
   "edges": [
     {
       "id": "E-001",
-      "from": "HA-E-1",
+      "from": "HA-F1-ENT-1",
       "to": "HA-F1-J-6",
       "points": [
         [
@@ -910,8 +910,8 @@
     },
     {
       "id": "E-003",
-      "from": "HA-E-1",
-      "to": "HA-F1-J-0",
+      "from": "HA-F1-ENT-1",
+      "to": "HA-F1-J-1",
       "points": [
         [
           2324.9,
@@ -925,7 +925,7 @@
     },
     {
       "id": "E-004",
-      "from": "HA-F1-J-0",
+      "from": "HA-F1-J-1",
       "to": "HA-F1-J-8",
       "points": [
         [
@@ -941,7 +941,7 @@
     {
       "id": "E-005",
       "from": "HA-F1-J-8",
-      "to": "HA-F1-J-1",
+      "to": "HA-F1-J-2",
       "points": [
         [
           2356.2,
@@ -955,8 +955,8 @@
     },
     {
       "id": "E-006",
-      "from": "HA-F1-J-1",
-      "to": "HA-F1-J-2",
+      "from": "HA-F1-J-2",
+      "to": "HA-F1-J-3",
       "points": [
         [
           2521.2,
@@ -970,8 +970,8 @@
     },
     {
       "id": "E-007",
-      "from": "HA-F1-J-2",
-      "to": "HA-F1-J-3",
+      "from": "HA-F1-J-3",
+      "to": "HA-F1-J-4",
       "points": [
         [
           2778.2,
@@ -985,7 +985,7 @@
     },
     {
       "id": "E-008",
-      "from": "HA-F1-J-3",
+      "from": "HA-F1-J-4",
       "to": "HA-F1-J-7",
       "points": [
         [
@@ -1009,7 +1009,7 @@
     {
       "id": "E-009",
       "from": "HA-F1-J-7",
-      "to": "HA-F1-L-E-1",
+      "to": "HA-F1-ENT-5",
       "points": [
         [
           2804.3,
@@ -1023,8 +1023,8 @@
     },
     {
       "id": "E-010",
-      "from": "HA-F1-J-2",
-      "to": "HA-F1-J-4",
+      "from": "HA-F1-J-3",
+      "to": "HA-F1-J-5",
       "points": [
         [
           2778.2,
@@ -1038,7 +1038,7 @@
     },
     {
       "id": "E-011",
-      "from": "HA-F1-J-4",
+      "from": "HA-F1-J-5",
       "to": "HA-F1-STAIRS-3",
       "points": [
         [
@@ -1053,8 +1053,8 @@
     },
     {
       "id": "E-012",
-      "from": "HA-F1-J-4",
-      "to": "HA-F1-E-South",
+      "from": "HA-F1-J-5",
+      "to": "HA-F1-ENT-3",
       "points": [
         [
           2779.7,
@@ -1068,7 +1068,7 @@
     },
     {
       "id": "E-013",
-      "from": "HA-F1-LIFT",
+      "from": "HA-F1-LIFT-1",
       "to": "HA-F1-WS-F",
       "points": [
         [
@@ -1099,7 +1099,7 @@
     {
       "id": "E-015",
       "from": "HA-F1-WS-M",
-      "to": "HA-F1-Tegler",
+      "to": "HA-F1-LINK-1",
       "points": [
         [
           2332.4,
@@ -1117,7 +1117,7 @@
     },
     {
       "id": "E-016",
-      "from": "HA-F1-E-West",
+      "from": "HA-F1-ENT-4",
       "to": "HA-F1-J-7",
       "points": [
         [
@@ -1133,7 +1133,7 @@
     {
       "id": "E-017",
       "from": "HA-F1-J-7",
-      "to": "HA-F1-E-East",
+      "to": "HA-F1-ENT-2",
       "points": [
         [
           2804.3,
@@ -1147,7 +1147,7 @@
     },
     {
       "id": "E-018",
-      "from": "HA-F1-J-3",
+      "from": "HA-F1-J-4",
       "to": "HA-F1-STAIRS-2",
       "points": [
         [
@@ -1163,7 +1163,7 @@
     {
       "id": "E-019",
       "from": "HA120",
-      "to": "HA-F1-J-2",
+      "to": "HA-F1-J-3",
       "points": [
         [
           2838.2,
@@ -1177,7 +1177,7 @@
     },
     {
       "id": "E-020",
-      "from": "HA-F1-LIFT",
+      "from": "HA-F1-LIFT-1",
       "to": "HA-F1-J-8",
       "points": [
         [
@@ -1192,7 +1192,7 @@
     },
     {
       "id": "E-021",
-      "from": "HA-F1-J-1",
+      "from": "HA-F1-J-2",
       "to": "HA-F1-SSC",
       "points": [
         [
@@ -1207,7 +1207,7 @@
     },
     {
       "id": "E-022",
-      "from": "HA-F1-J-1",
+      "from": "HA-F1-J-2",
       "to": "HA108",
       "points": [
         [
@@ -1223,7 +1223,7 @@
     {
       "id": "E-023",
       "from": "AL-F1-J-1",
-      "to": "AL-F1-A202",
+      "to": "A202",
       "points": [
         [
           1562.6,
@@ -1313,7 +1313,7 @@
     {
       "id": "E-029",
       "from": "AL-F1-J-6",
-      "to": "AL-F1-A201",
+      "to": "A201",
       "points": [
         [
           1706,
@@ -1377,7 +1377,7 @@
     {
       "id": "E-033",
       "from": "AL-F1-J-4",
-      "to": "AL-F1-A205",
+      "to": "A205",
       "points": [
         [
           1845,
@@ -1392,7 +1392,7 @@
     {
       "id": "E-034",
       "from": "AL-F1-J-4",
-      "to": "AL-F1-A208",
+      "to": "A208",
       "points": [
         [
           1845,
@@ -1422,7 +1422,7 @@
     {
       "id": "E-036",
       "from": "AL-F1-J-5",
-      "to": "AL-F1-A207",
+      "to": "A207",
       "points": [
         [
           1964,
@@ -1541,7 +1541,7 @@
     },
     {
       "id": "E-052",
-      "from": "HA-F1-L-E-1",
+      "from": "HA-F1-ENT-5",
       "to": "AG-F1-J-1",
       "points": [
         [
@@ -1572,7 +1572,7 @@
     {
       "id": "E-054",
       "from": "AG-F1-J-2",
-      "to": "AG-F1-WS",
+      "to": "AG-F1-WS-1",
       "points": [
         [
           2803,
@@ -1767,7 +1767,7 @@
     {
       "id": "E-067",
       "from": "AG-F1-J-8",
-      "to": "IT-HELPDESK",
+      "to": "L-ITHELP",
       "points": [
         [
           2880.8,
@@ -1811,8 +1811,8 @@
     },
     {
       "id": "E-073",
-      "from": "GH-F1-J-4",
-      "to": "GH-F1-J-5",
+      "from": "GH-F1-J-2",
+      "to": "GH-F1-J-3",
       "points": [
         [
           1717,
@@ -1826,8 +1826,8 @@
     },
     {
       "id": "E-074",
-      "from": "GH-F1-J-5",
-      "to": "GH-F1-J-6",
+      "from": "GH-F1-J-3",
+      "to": "GH-F1-J-4",
       "points": [
         [
           1717,
@@ -1841,8 +1841,8 @@
     },
     {
       "id": "E-075",
-      "from": "GH-F1-J-6",
-      "to": "GH-F1-J-7",
+      "from": "GH-F1-J-4",
+      "to": "GH-F1-J-5",
       "points": [
         [
           1717,
@@ -1856,8 +1856,8 @@
     },
     {
       "id": "E-076",
-      "from": "GH-F1-J-7",
-      "to": "GH-F1-J-8",
+      "from": "GH-F1-J-5",
+      "to": "GH-F1-J-6",
       "points": [
         [
           1717,
@@ -1871,8 +1871,8 @@
     },
     {
       "id": "E-077",
-      "from": "GH-F1-J-8",
-      "to": "GH-F1-J-9",
+      "from": "GH-F1-J-6",
+      "to": "GH-F1-J-7",
       "points": [
         [
           1717,
@@ -1886,8 +1886,8 @@
     },
     {
       "id": "E-078",
-      "from": "GH-F1-J-9",
-      "to": "GH-F1-J-10",
+      "from": "GH-F1-J-7",
+      "to": "GH-F1-J-8",
       "points": [
         [
           1717,
@@ -1902,7 +1902,7 @@
     {
       "id": "E-079",
       "from": "GH-F1-J-1",
-      "to": "SH-F1-STAIRS-3",
+      "to": "SH-F1-STAIRS-2",
       "points": [
         [
           1717,
@@ -1920,7 +1920,7 @@
     },
     {
       "id": "E-082",
-      "from": "GH-F1-J-4",
+      "from": "GH-F1-J-2",
       "to": "G204",
       "points": [
         [
@@ -1935,7 +1935,7 @@
     },
     {
       "id": "E-084",
-      "from": "GH-F1-J-5",
+      "from": "GH-F1-J-3",
       "to": "G207",
       "points": [
         [
@@ -1950,7 +1950,7 @@
     },
     {
       "id": "E-085",
-      "from": "GH-F1-J-6",
+      "from": "GH-F1-J-4",
       "to": "G205",
       "points": [
         [
@@ -1965,7 +1965,7 @@
     },
     {
       "id": "E-086",
-      "from": "GH-F1-J-6",
+      "from": "GH-F1-J-4",
       "to": "G209",
       "points": [
         [
@@ -1980,7 +1980,7 @@
     },
     {
       "id": "E-087",
-      "from": "GH-F1-J-7",
+      "from": "GH-F1-J-5",
       "to": "G211",
       "points": [
         [
@@ -1995,7 +1995,7 @@
     },
     {
       "id": "E-088",
-      "from": "GH-F1-J-8",
+      "from": "GH-F1-J-6",
       "to": "G210",
       "points": [
         [
@@ -2010,7 +2010,7 @@
     },
     {
       "id": "E-089",
-      "from": "GH-F1-J-9",
+      "from": "GH-F1-J-7",
       "to": "G212",
       "points": [
         [
@@ -2025,7 +2025,7 @@
     },
     {
       "id": "E-090",
-      "from": "GH-F1-J-10",
+      "from": "GH-F1-J-8",
       "to": "G214",
       "points": [
         [
@@ -2131,7 +2131,7 @@
     {
       "id": "E-099",
       "from": "SH-F1-J-1",
-      "to": "SH-F1-E-3",
+      "to": "SH-F1-ENT-4",
       "points": [
         [
           1947,
@@ -2236,7 +2236,7 @@
     {
       "id": "E-107",
       "from": "SH-F1-J-7",
-      "to": "SH-F1-E-1",
+      "to": "SH-F1-ENT-2",
       "points": [
         [
           2340,
@@ -2251,7 +2251,7 @@
     {
       "id": "E-109",
       "from": "SH-F1-J-5",
-      "to": "SH-F1-E-South",
+      "to": "SH-F1-ENT-5",
       "points": [
         [
           2239,
@@ -2265,7 +2265,7 @@
     },
     {
       "id": "E-110",
-      "from": "SH-F1-E-2",
+      "from": "SH-F1-ENT-1",
       "to": "MZ-F1-STAIRS-1",
       "points": [
         [
@@ -2284,8 +2284,8 @@
     },
     {
       "id": "E-115",
-      "from": "CM-F1-E-WEST",
-      "to": "AW-F1-E-1",
+      "from": "CM-F1-ENT-1",
+      "to": "AW-F1-ENT-1",
       "points": [
         [
           1525.1,
@@ -2300,7 +2300,7 @@
     {
       "id": "E-118",
       "from": "SH-F1-STAIRS-1",
-      "to": "SH-F1-E-EAST",
+      "to": "SH-F1-ENT-3",
       "points": [
         [
           2373.8,
@@ -2315,7 +2315,7 @@
     {
       "id": "E-091",
       "from": "GH-F1-J-1",
-      "to": "G-F1-J1",
+      "to": "GH-F1-J-9",
       "points": [
         [
           1717,
@@ -2329,7 +2329,7 @@
     },
     {
       "id": "E-120",
-      "from": "G-F1-J1",
+      "from": "GH-F1-J-9",
       "to": "SH-F1-J-1",
       "points": [
         [
@@ -2345,7 +2345,7 @@
     {
       "id": "E-121",
       "from": "SH-F1-WS-1",
-      "to": "G-F1-J1",
+      "to": "GH-F1-J-9",
       "points": [
         [
           1775.2,
@@ -2359,7 +2359,7 @@
     },
     {
       "id": "E-123",
-      "from": "MZ-F1-J-0",
+      "from": "MZ-F1-J-3",
       "to": "MZ-F1-STAIRS-1",
       "points": [
         [
@@ -2375,7 +2375,7 @@
     {
       "id": "E-124",
       "from": "SH-F1-J-3",
-      "to": "SH-F1-E-2",
+      "to": "SH-F1-ENT-1",
       "points": [
         [
           2129,
@@ -2389,8 +2389,8 @@
     },
     {
       "id": "E-125",
-      "from": "MZ-F1-J-0",
-      "to": "SH-F1-E-2",
+      "from": "MZ-F1-J-3",
+      "to": "SH-F1-ENT-1",
       "points": [
         [
           2126.1,
@@ -2404,7 +2404,7 @@
     },
     {
       "id": "E-126",
-      "from": "AL-F1-E-2",
+      "from": "AL-F1-ENT-1",
       "to": "AL-F1-J-1",
       "points": [
         [
@@ -2420,7 +2420,7 @@
     {
       "id": "E-127",
       "from": "AL-F1-STAIRS-3",
-      "to": "A-F1-J-0",
+      "to": "AL-F1-J-7",
       "points": [
         [
           1455.6,
@@ -2434,7 +2434,7 @@
     },
     {
       "id": "E-128",
-      "from": "A-F1-J-0",
+      "from": "AL-F1-J-7",
       "to": "AL-F1-LIFT-1",
       "points": [
         [
@@ -2449,8 +2449,8 @@
     },
     {
       "id": "E-129",
-      "from": "A-F1-J-0",
-      "to": "AL-F1-E-2",
+      "from": "AL-F1-J-7",
+      "to": "AL-F1-ENT-1",
       "points": [
         [
           1466.2,
@@ -2464,8 +2464,8 @@
     },
     {
       "id": "E-130",
-      "from": "AL-F1-E-WEST-1",
-      "to": "A-F1-J-2",
+      "from": "AL-F1-ENT-2",
+      "to": "AL-F1-J-8",
       "points": [
         [
           1347.7,
@@ -2479,8 +2479,8 @@
     },
     {
       "id": "E-131",
-      "from": "A-F1-J-2",
-      "to": "A-F1-J-0",
+      "from": "AL-F1-J-8",
+      "to": "AL-F1-J-7",
       "points": [
         [
           1391.1,
@@ -2494,8 +2494,8 @@
     },
     {
       "id": "E-132",
-      "from": "AW-F1-E-1",
-      "to": "AWC-F1-J1",
+      "from": "AW-F1-ENT-1",
+      "to": "AW-F1-J-1",
       "points": [
         [
           1547.7,
@@ -2509,8 +2509,8 @@
     },
     {
       "id": "E-133",
-      "from": "CM-F1-STAIRS-3",
-      "to": "AWC-F1-J1",
+      "from": "CM-F1-STAIRS-2",
+      "to": "AW-F1-J-1",
       "points": [
         [
           1582.1,
@@ -2524,8 +2524,8 @@
     },
     {
       "id": "E-134",
-      "from": "CM-F1-E-WEST",
-      "to": "AWC-F1-J1",
+      "from": "CM-F1-ENT-1",
+      "to": "AW-F1-J-1",
       "points": [
         [
           1525.1,
@@ -2540,7 +2540,7 @@
     {
       "id": "E-135",
       "from": "GH-F1-J-1",
-      "to": "GH-F1-J-4",
+      "to": "GH-F1-J-2",
       "points": [
         [
           1717,
@@ -2554,8 +2554,8 @@
     },
     {
       "id": "E-136",
-      "from": "SH-F1-STAIRS-3",
-      "to": "G-F1-J0",
+      "from": "SH-F1-STAIRS-2",
+      "to": "GH-F1-J-10",
       "points": [
         [
           1681.8,
@@ -2569,8 +2569,8 @@
     },
     {
       "id": "E-137",
-      "from": "G-F1-J0",
-      "to": "SH-F1-STAIRS-2",
+      "from": "GH-F1-J-10",
+      "to": "SH-F1-STAIRS-3",
       "points": [
         [
           1684.2,
@@ -2585,7 +2585,7 @@
     {
       "id": "E-138",
       "from": "GH-F1-J-1",
-      "to": "G-F1-J0",
+      "to": "GH-F1-J-10",
       "points": [
         [
           1717,
@@ -2599,7 +2599,7 @@
     },
     {
       "id": "E-142",
-      "from": "A-F1-J-2",
+      "from": "AL-F1-J-8",
       "to": "AL-F1-LIFT-1",
       "points": [
         [
@@ -2614,8 +2614,8 @@
     },
     {
       "id": "E-144",
-      "from": "A-F1-J-2",
-      "to": "A-F1-J-3",
+      "from": "AL-F1-J-8",
+      "to": "AL-F1-J-9",
       "points": [
         [
           1391.1,
@@ -2629,8 +2629,8 @@
     },
     {
       "id": "E-145",
-      "from": "CM-F1-E-0",
-      "to": "A-F1-J-3",
+      "from": "CM-F1-ENT-2",
+      "to": "AL-F1-J-9",
       "points": [
         [
           1390.3,
@@ -2644,8 +2644,8 @@
     },
     {
       "id": "E-146",
-      "from": "AL-F1-E-WEST-1",
-      "to": "A-F1-J-3",
+      "from": "AL-F1-ENT-2",
+      "to": "AL-F1-J-9",
       "points": [
         [
           1347.7,
@@ -2659,8 +2659,8 @@
     },
     {
       "id": "E-147",
-      "from": "TG-F1-E-East",
-      "to": "T-F1-J-0",
+      "from": "TG-F1-ENT-2",
+      "to": "TG-F1-J-3",
       "points": [
         [
           2395,
@@ -2674,8 +2674,8 @@
     },
     {
       "id": "E-148",
-      "from": "T-F1-J-0",
-      "to": "TG-F1-RAMP",
+      "from": "TG-F1-J-3",
+      "to": "TG-F1-RAMP-1",
       "points": [
         [
           2351.1,
@@ -2690,7 +2690,7 @@
     {
       "id": "E-149",
       "from": "TG-F1-J-2",
-      "to": "T-F1-J-0",
+      "to": "TG-F1-J-3",
       "points": [
         [
           2226.8,
@@ -2704,8 +2704,8 @@
     },
     {
       "id": "E-150",
-      "from": "HA-F1-Tegler",
-      "to": "T-F1-J1",
+      "from": "HA-F1-LINK-1",
+      "to": "TG-F1-J-4",
       "points": [
         [
           2347.2,
@@ -2719,8 +2719,8 @@
     },
     {
       "id": "E-151",
-      "from": "T-F1-J1",
-      "to": "TG-F1-E-East",
+      "from": "TG-F1-J-4",
+      "to": "TG-F1-ENT-2",
       "points": [
         [
           2347.8,
@@ -2735,7 +2735,7 @@
     {
       "id": "E-152",
       "from": "TG-F1-J-2",
-      "to": "T-F1-J1",
+      "to": "TG-F1-J-4",
       "points": [
         [
           2226.8,
@@ -2750,7 +2750,7 @@
     {
       "id": "E-153",
       "from": "TG-F1-STAIRS-3",
-      "to": "T-F1-J-0",
+      "to": "TG-F1-J-3",
       "points": [
         [
           2347.4,
@@ -2765,7 +2765,7 @@
     {
       "id": "E-154",
       "from": "TG-F1-J-1",
-      "to": "T-F1-J-2",
+      "to": "TG-F1-J-5",
       "points": [
         [
           2090,
@@ -2779,7 +2779,7 @@
     },
     {
       "id": "E-155",
-      "from": "T-F1-J-2",
+      "from": "TG-F1-J-5",
       "to": "TG-F1-STAIRS-3",
       "points": [
         [
@@ -2794,8 +2794,8 @@
     },
     {
       "id": "E-156",
-      "from": "T-F1-J1",
-      "to": "T-F1-J3",
+      "from": "TG-F1-J-4",
+      "to": "TG-F1-J-6",
       "points": [
         [
           2347.8,
@@ -2809,8 +2809,8 @@
     },
     {
       "id": "E-157",
-      "from": "T-F1-J3",
-      "to": "T-F1-J-0",
+      "from": "TG-F1-J-6",
+      "to": "TG-F1-J-3",
       "points": [
         [
           2343.6,
@@ -2825,7 +2825,7 @@
     {
       "id": "E-158",
       "from": "TG-F1-J-2",
-      "to": "T-F1-J3",
+      "to": "TG-F1-J-6",
       "points": [
         [
           2226.8,
@@ -2839,8 +2839,8 @@
     },
     {
       "id": "E-159",
-      "from": "T-F1-J3",
-      "to": "TG-F1-E-East",
+      "from": "TG-F1-J-6",
+      "to": "TG-F1-ENT-2",
       "points": [
         [
           2343.6,
@@ -2870,7 +2870,7 @@
     {
       "id": "E-162",
       "from": "TG-F1-J-1",
-      "to": "T-F1-J4",
+      "to": "TG-F1-J-7",
       "points": [
         [
           2090,
@@ -2884,8 +2884,8 @@
     },
     {
       "id": "E-163",
-      "from": "T-F1-J4",
-      "to": "T-F1-J-0",
+      "from": "TG-F1-J-7",
+      "to": "TG-F1-J-3",
       "points": [
         [
           2219.4,
@@ -2900,7 +2900,7 @@
     {
       "id": "E-039",
       "from": "TG-F1-J-1",
-      "to": "T-F1-J5",
+      "to": "TG-F1-J-8",
       "points": [
         [
           2090,
@@ -2914,8 +2914,8 @@
     },
     {
       "id": "E-164",
-      "from": "T-F1-J5",
-      "to": "TG-F1-E-North",
+      "from": "TG-F1-J-8",
+      "to": "TG-F1-ENT-1",
       "points": [
         [
           2087.9,
@@ -2929,7 +2929,7 @@
     },
     {
       "id": "E-165",
-      "from": "T-F1-J5",
+      "from": "TG-F1-J-8",
       "to": "TG-F1-J-2",
       "points": [
         [
@@ -2945,7 +2945,7 @@
     {
       "id": "E-166",
       "from": "CM-F1-BISTRO",
-      "to": "CM-F1-J-2",
+      "to": "CM-F1-J-3",
       "points": [
         [
           1680.7,
@@ -2960,7 +2960,7 @@
     {
       "id": "E-117",
       "from": "CM-F1-J-1",
-      "to": "CM-F1-J3",
+      "to": "CM-F1-J-4",
       "points": [
         [
           1964,
@@ -2974,8 +2974,8 @@
     },
     {
       "id": "E-167",
-      "from": "CM-F1-J3",
-      "to": "SH-F1-E-3",
+      "from": "CM-F1-J-4",
+      "to": "SH-F1-ENT-4",
       "points": [
         [
           1959.7,
@@ -2989,8 +2989,8 @@
     },
     {
       "id": "E-168",
-      "from": "CM-F1-J-2",
-      "to": "CM-F1-J3",
+      "from": "CM-F1-J-3",
+      "to": "CM-F1-J-4",
       "points": [
         [
           1759.5,
@@ -3004,8 +3004,8 @@
     },
     {
       "id": "E-169",
-      "from": "CM-F1-J3",
-      "to": "MZ-F1-J-0",
+      "from": "CM-F1-J-4",
+      "to": "MZ-F1-J-3",
       "points": [
         [
           1959.7,
@@ -3020,7 +3020,7 @@
     {
       "id": "E-170",
       "from": "CM-F1-J-1",
-      "to": "MZ-F1-J3",
+      "to": "MZ-F1-J-4",
       "points": [
         [
           1964,
@@ -3034,7 +3034,7 @@
     },
     {
       "id": "E-171",
-      "from": "MZ-F1-J3",
+      "from": "MZ-F1-J-4",
       "to": "MZ-F1-J-2",
       "points": [
         [
@@ -3050,7 +3050,7 @@
     {
       "id": "E-172",
       "from": "MZ-F1-J-1",
-      "to": "MZ-F1-J3",
+      "to": "MZ-F1-J-4",
       "points": [
         [
           2086,
@@ -3064,8 +3064,8 @@
     },
     {
       "id": "E-173",
-      "from": "MZ-F1-J3",
-      "to": "MZ-F1-J-0",
+      "from": "MZ-F1-J-4",
+      "to": "MZ-F1-J-3",
       "points": [
         [
           2120,
@@ -3080,7 +3080,7 @@
     {
       "id": "E-174",
       "from": "MZ-F1-J-2",
-      "to": "MZ-F1-J4",
+      "to": "MZ-F1-J-5",
       "points": [
         [
           2349.3,
@@ -3094,8 +3094,8 @@
     },
     {
       "id": "E-175",
-      "from": "MZ-F1-J4",
-      "to": "SH-F1-E-1",
+      "from": "MZ-F1-J-5",
+      "to": "SH-F1-ENT-2",
       "points": [
         [
           2342.1,
@@ -3109,7 +3109,7 @@
     },
     {
       "id": "E-176",
-      "from": "MZ-F1-J4",
+      "from": "MZ-F1-J-5",
       "to": "SH-F1-STAIRS-1",
       "points": [
         [
@@ -3124,8 +3124,8 @@
     },
     {
       "id": "E-177",
-      "from": "CM-F1-J3",
-      "to": "MZ-F1-J3",
+      "from": "CM-F1-J-4",
+      "to": "MZ-F1-J-4",
       "points": [
         [
           1959.7,
