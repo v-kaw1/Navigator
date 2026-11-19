@@ -241,8 +241,6 @@ function setUpZoom() {
 
     }, { passive: false });
 }
-
-
 // drag the map to move around
 let panStart = null;
 
@@ -258,7 +256,6 @@ function startPan(event) {
         scale: mapSvg.getScreenCTM().a
     };
 }
-
 function movePan(event) {
 
     if (!panStart) return;
@@ -351,7 +348,6 @@ function touchDistance(touches) {
         touches[0].clientY - touches[1].clientY
     );
 }
-
 // midpoint of fingers
 function touchCentre(touches) {
     return {
@@ -359,8 +355,65 @@ function touchCentre(touches) {
         clientY: (touches[0].clientY + touches[1].clientY) / 2
     };
 }
+// tap the map to pick where to go, or set where you are
+function setUpTapToGo() {
 
+    let downX = 0;
+    let downY = 0;
+    let settingStart = false;
 
+    // where the press started
+    mapSvg.addEventListener("mousedown", event => {
+        downX = event.clientX;
+        downY = event.clientY;
+    });
+
+    mapSvg.addEventListener("click", event => {
+
+        if (isEditing()) return;
+
+        // it was a drag, not a tap
+        if (Math.hypot(event.clientX - downX, event.clientY - downY) > 10) return;
+
+        const point = getMapPoint(event);
+        const endSelect = document.getElementById("endSelect");
+
+        // closest place in the dropdown
+        let best = null;
+        let bestDistance = 100;
+
+        [...endSelect.options].forEach(option => {
+
+            const node = nodes[option.value];
+            const distance = Math.hypot(node.x - point.x, node.y - point.y);
+
+            if (distance < bestDistance) {
+                best = node;
+                bestDistance = distance;
+            }
+        });
+
+        if (!best) return;
+
+        // this tap is where you are
+        if (settingStart) {
+            document.getElementById("startSelect").value = best.id;
+            document.getElementById("routeInfo").textContent = "You are at " + best.name + ".";
+            settingStart = false;
+            return;
+        }
+
+        // this tap is where to go
+        endSelect.value = best.id;
+        document.getElementById("goButton").click();
+    });
+
+    // next tap sets where you are
+    document.getElementById("setHereButton").addEventListener("click", () => {
+        settingStart = true;
+        document.getElementById("routeInfo").textContent = "Tap the map where you are.";
+    });
+}
 // start loading everything
 async function start() {
 
@@ -370,6 +423,7 @@ async function start() {
     zoomToNodes();
     setUpZoom();
     setUpTouch();
+    setUpTapToGo();
 
     // middle click always pans, left click pans when not editing
     mapSvg.addEventListener("mousedown", event => {
