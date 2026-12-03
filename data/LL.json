@@ -1,5 +1,513 @@
 {
   "floor": "HA-LL",
-  "nodes": [],
-  "edges": []
+  "nodes": [
+    {
+      "id": "T104",
+      "name": "T104",
+      "x": 2324.9,
+      "y": 1944.8
+    },
+    {
+      "id": "KJEFBAJEFE",
+      "name": "washrooms",
+      "x": 2264.4,
+      "y": 1745.8,
+      "type": "washroom"
+    },
+    {
+      "id": "kjfbaskjf f",
+      "name": "washroom",
+      "x": 2269.2,
+      "y": 1550,
+      "type": "washroom"
+    },
+    {
+      "id": "HA021",
+      "name": "HA021",
+      "x": 2418.9,
+      "y": 1515
+    },
+    {
+      "id": "HA005",
+      "name": "HA005",
+      "x": 2263.6,
+      "y": 1396.3
+    },
+    {
+      "id": "HA009",
+      "name": "HA009",
+      "x": 2342.4,
+      "y": 1444.9
+    },
+    {
+      "id": "HA010",
+      "name": "HA010",
+      "x": 2711,
+      "y": 1441.7
+    },
+    {
+      "id": "HA020",
+      "name": "HA020",
+      "x": 2571.7,
+      "y": 1515
+    },
+    {
+      "id": "HA019",
+      "name": "HA019",
+      "x": 2603.6,
+      "y": 1515
+    },
+    {
+      "id": "sgvsfdfSDFS",
+      "name": "stairs",
+      "x": 2301.8,
+      "y": 1246.7,
+      "type": "stairs",
+      "connectsTo": "HA-F1-STAIRS-1"
+    },
+    {
+      "id": "ergzgG",
+      "name": "stairs",
+      "x": 2804.2,
+      "y": 1390.8,
+      "type": "stairs",
+      "connectsTo": "HA-F1-STAIRS-2"
+    },
+    {
+      "id": "JEHFAvahjf",
+      "name": "stairs",
+      "x": 2805,
+      "y": 1578.6,
+      "type": "stairs",
+      "connectsTo": "HA-F1-STAIRS-3"
+    },
+    {
+      "id": "HA015",
+      "name": "HA015",
+      "x": 2897.3,
+      "y": 1469.6
+    },
+    {
+      "id": "HA017",
+      "name": "HA017",
+      "x": 2897.3,
+      "y": 1489.6
+    },
+    {
+      "id": "T105",
+      "name": "T105",
+      "x": 2176.4,
+      "y": 1805.3
+    },
+    {
+      "id": "T103",
+      "name": "T103",
+      "x": 2159.1,
+      "y": 1890.8
+    },
+    {
+      "id": "T101",
+      "name": "T101",
+      "x": 2158.2,
+      "y": 2013.7
+    },
+    {
+      "id": "stairs ( but they have the wheelchair lifting mechanism)",
+      "name": "stairs",
+      "x": 2273.5,
+      "y": 2076.5,
+      "type": "stairs",
+      "connectsTo": "stairs"
+    },
+    {
+      "id": "to the ramp, tegler main floor",
+      "name": "ramp",
+      "x": 2307.7,
+      "y": 2161.7,
+      "type": "stairs",
+      "connectsTo": "TG-F1-RAMP-1"
+    },
+    {
+      "id": "Cafeteria",
+      "name": "Cafeteria",
+      "x": 2545.7,
+      "y": 2242.7
+    },
+    {
+      "id": "S108",
+      "name": "S108",
+      "x": 2288.6,
+      "y": 2269
+    },
+    {
+      "id": "sjhfsjhfbshfbs",
+      "name": "elevator",
+      "x": 2089.8,
+      "y": 2214.2,
+      "type": "elevator",
+      "connectsTo": "SH-F1-LIFT-1"
+    },
+    {
+      "id": "seyifshfsbhf",
+      "name": "stairs",
+      "x": 2029.1,
+      "y": 2207.8,
+      "type": "stairs",
+      "connectsTo": "MZ-F1-STAIRS-1"
+    },
+    {
+      "id": "S106",
+      "name": "S106",
+      "x": 2152.6,
+      "y": 2268.6
+    },
+    {
+      "id": "S104",
+      "name": "S104",
+      "x": 2115.2,
+      "y": 2267.3
+    },
+    {
+      "id": "S102",
+      "name": "S102",
+      "x": 2050.1,
+      "y": 2268.8
+    },
+    {
+      "id": "G107",
+      "name": "G107",
+      "x": 1909.3,
+      "y": 2272.3
+    },
+    {
+      "id": "G109",
+      "name": "G109",
+      "x": 1727.5,
+      "y": 2272.1
+    },
+    {
+      "id": "G104",
+      "name": "G104",
+      "x": 1565.8,
+      "y": 2326.1
+    },
+    {
+      "id": "G111",
+      "name": "G111",
+      "x": 1618.5,
+      "y": 2388.4
+    },
+    {
+      "id": "G106",
+      "name": "G106",
+      "x": 1570.8,
+      "y": 2402.5
+    },
+    {
+      "id": "G108",
+      "name": "G108",
+      "x": 1570.8,
+      "y": 2438.9
+    },
+    {
+      "id": "G110",
+      "name": "G110",
+      "x": 1569,
+      "y": 2465.3
+    },
+    {
+      "id": "G112",
+      "name": "G112",
+      "x": 1569.3,
+      "y": 2506.2
+    },
+    {
+      "id": "G114",
+      "name": "G114",
+      "x": 1568.6,
+      "y": 2551.3
+    },
+    {
+      "id": "G115",
+      "name": "G115",
+      "x": 1617.2,
+      "y": 2557.2
+    },
+    {
+      "id": "G116",
+      "name": "G116",
+      "x": 1568.6,
+      "y": 2575.8
+    },
+    {
+      "id": "G118",
+      "name": "G118",
+      "x": 1569.7,
+      "y": 2643.9
+    },
+    {
+      "id": "G120",
+      "name": "G120",
+      "x": 1569.7,
+      "y": 2672.4
+    },
+    {
+      "id": "dzfhgzdsrhgszfg",
+      "name": "stairs",
+      "x": 1597.9,
+      "y": 2725.4,
+      "type": "stairs",
+      "connectsTo": "AW-F1-STAIRS-2"
+    },
+    {
+      "id": "nsanfa,nf b,a",
+      "name": "stairs",
+      "x": 1599.1,
+      "y": 2805.1,
+      "type": "stairs",
+      "connectsTo": "AW-F1-STAIRS-3"
+    },
+    {
+      "id": "egGdGgag",
+      "name": "",
+      "x": 1549.7,
+      "y": 2842
+    },
+    {
+      "id": "AW008",
+      "name": "AW008",
+      "x": 1383.1,
+      "y": 2656.2
+    },
+    {
+      "id": "AW007",
+      "name": "AW007",
+      "x": 1389.5,
+      "y": 2487
+    },
+    {
+      "id": "sgsGGSEgsdgsg",
+      "name": "washroom",
+      "x": 1315.4,
+      "y": 2906.8,
+      "type": "washroom"
+    },
+    {
+      "id": "AW013",
+      "name": "AW013",
+      "x": 1515.9,
+      "y": 2860.2
+    },
+    {
+      "id": "AW015",
+      "name": "AW015",
+      "x": 1419.6,
+      "y": 2955.9
+    },
+    {
+      "id": "AW027",
+      "name": "AW027",
+      "x": 1197.7,
+      "y": 2470.5
+    },
+    {
+      "id": "AW026",
+      "name": "AW026",
+      "x": 1196.7,
+      "y": 2494.3
+    },
+    {
+      "id": "AW025",
+      "name": "AW025",
+      "x": 1194.8,
+      "y": 2537
+    },
+    {
+      "id": "AW024",
+      "name": "AW024",
+      "x": 1195.2,
+      "y": 2651.7
+    },
+    {
+      "id": "AW023",
+      "name": "AW023",
+      "x": 1194.3,
+      "y": 2676
+    },
+    {
+      "id": "AW022",
+      "name": "AW022",
+      "x": 1194.3,
+      "y": 2721.2
+    },
+    {
+      "id": "AW021",
+      "name": "AW021",
+      "x": 1194.3,
+      "y": 2785.2
+    },
+    {
+      "id": "AW020",
+      "name": "AW020",
+      "x": 1193.8,
+      "y": 2851.7
+    },
+    {
+      "id": "AW019",
+      "name": "AW019",
+      "x": 1194.3,
+      "y": 2894.4
+    },
+    {
+      "id": "AW018",
+      "name": "AW018",
+      "x": 1195.2,
+      "y": 2930.1
+    },
+    {
+      "id": "AW016",
+      "name": "AW016",
+      "x": 1238.4,
+      "y": 2984.7
+    },
+    {
+      "id": "AWfdafaF",
+      "name": "stairs",
+      "x": 1212.1,
+      "y": 2430.1,
+      "type": "stairs",
+      "connectsTo": "AW-F1-STAIRS-1"
+    },
+    {
+      "id": "kbfakfbajkfba",
+      "name": "stairs",
+      "x": 2307.7,
+      "y": 2205.6,
+      "type": "stairs",
+      "connectsTo": "SH-F1-STAIRS-1"
+    },
+    {
+      "id": "sbfjkafbajlbf",
+      "name": "stairs",
+      "x": 1580.8,
+      "y": 1955.5,
+      "type": "stairs",
+      "connectsTo": "AL-F1-STAIRS-2"
+    },
+    {
+      "id": "G101",
+      "name": "G101",
+      "x": 1618.3,
+      "y": 2092.5
+    },
+    {
+      "id": "G102",
+      "name": "G102",
+      "x": 1553.4,
+      "y": 2030.6
+    },
+    {
+      "id": "G103",
+      "name": "G103",
+      "x": 1618,
+      "y": 2117.3
+    },
+    {
+      "id": "IYUGFAGFKUF",
+      "name": "stairs",
+      "x": 3025.2,
+      "y": 1075.9,
+      "type": "stairs",
+      "connectsTo": "AG-F1-STAIRS-2"
+    },
+    {
+      "id": "jhefvahjvfhvf",
+      "name": "open group study",
+      "x": 3025.2,
+      "y": 1000.6
+    },
+    {
+      "id": "L110",
+      "name": "L110",
+      "x": 2920.8,
+      "y": 907
+    },
+    {
+      "id": "L109",
+      "name": "L109",
+      "x": 3053.8,
+      "y": 1021.1
+    },
+    {
+      "id": "segfasGg",
+      "name": "washroom",
+      "x": 2966.8,
+      "y": 1004.3,
+      "type": "washroom"
+    },
+    {
+      "id": "L111",
+      "name": "L111 bookable semi priov study rooms or something",
+      "x": 2969.4,
+      "y": 877.2
+    },
+    {
+      "id": "L105,L106A",
+      "name": "bookable meeting rooms",
+      "x": 2987.1,
+      "y": 650.6
+    },
+    {
+      "id": "mn grsdgnjsg",
+      "name": "elevator",
+      "x": 2265.8,
+      "y": 1469.7,
+      "type": "elevator",
+      "connectsTo": "HA-F1-LIFT-1"
+    },
+    {
+      "id": "efkbahfahf",
+      "name": "stairs",
+      "x": 1424.9,
+      "y": 2342.9,
+      "type": "stairs",
+      "connectsTo": "SH-F1-STAIRS-2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E-001",
+      "from": "egGdGgag",
+      "to": "nsanfa,nf b,a",
+      "points": [
+        [
+          1549.7,
+          2842
+        ],
+        [
+          1598.5,
+          2842.6
+        ],
+        [
+          1599.1,
+          2805.1
+        ]
+      ]
+    },
+    {
+      "id": "E-002",
+      "from": "IYUGFAGFKUF",
+      "to": "jhefvahjvfhvf",
+      "points": [
+        [
+          3025.2,
+          1075.9
+        ],
+        [
+          3025.2,
+          1000.6
+        ]
+      ]
+    }
+  ]
 }
