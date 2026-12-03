@@ -1320,6 +1320,250 @@
       "name": "",
       "x": 781.4,
       "y": 1877.8
+    },
+    {
+      "id": "AW107",
+      "name": "AW107",
+      "x": 1531.9,
+      "y": 2642
+    },
+    {
+      "id": "AW108",
+      "name": "AW108",
+      "x": 1531.9,
+      "y": 2778.8
+    },
+    {
+      "id": "alwdadjbajdb",
+      "name": "washrooms",
+      "x": 1456.8,
+      "y": 3010.4,
+      "type": "washroom"
+    },
+    {
+      "id": "AW119",
+      "name": "AW119",
+      "x": 1346.9,
+      "y": 3024.5
+    },
+    {
+      "id": "AW118",
+      "name": "AW118",
+      "x": 1347.7,
+      "y": 2919.1
+    },
+    {
+      "id": "AW117",
+      "name": "AW117",
+      "x": 1347.7,
+      "y": 2896.5
+    },
+    {
+      "id": "AW116",
+      "name": "AW116",
+      "x": 1346.5,
+      "y": 2852.3
+    },
+    {
+      "id": "AW115",
+      "name": "AW115",
+      "x": 1346.2,
+      "y": 2781.2
+    },
+    {
+      "id": "AW114",
+      "name": "AW114",
+      "x": 1346.5,
+      "y": 2758.2
+    },
+    {
+      "id": "AW113",
+      "name": "AW113",
+      "x": 1346.3,
+      "y": 2689.2
+    },
+    {
+      "id": "AW112",
+      "name": "AW112",
+      "x": 1346.3,
+      "y": 2667.5
+    },
+    {
+      "id": "AW111",
+      "name": "AW111",
+      "x": 1342.9,
+      "y": 2619.9
+    },
+    {
+      "id": "lafnafdaf",
+      "name": "stairs",
+      "x": 1358.2,
+      "y": 2562,
+      "type": "stairs"
+    },
+    {
+      "id": "habvdkabd,w",
+      "name": "stairs",
+      "x": 1705.3,
+      "y": 2953.9,
+      "type": "stairs"
+    },
+    {
+      "id": "AW124",
+      "name": "AW124",
+      "x": 1610.5,
+      "y": 3020.8
+    },
+    {
+      "id": "AW125",
+      "name": "AW125",
+      "x": 1357.1,
+      "y": 3086.5
+    },
+    {
+      "id": "AFNLFLKNA",
+      "name": "AW centre entrance or something",
+      "x": 1306.6,
+      "y": 3076.4
+    },
+    {
+      "id": "feafafaf",
+      "name": "AW centre through Guild hall or something",
+      "x": 1726.9,
+      "y": 2812.2
+    },
+    {
+      "id": "afwef wwe vw3",
+      "name": "",
+      "x": 1360.7,
+      "y": 2619.9
+    },
+    {
+      "id": "dgs beut",
+      "name": "",
+      "x": 1362.4,
+      "y": 2667
+    },
+    {
+      "id": "rtgz grsdgzsrg",
+      "name": "",
+      "x": 1364.7,
+      "y": 2756.8
+    },
+    {
+      "id": "dfrzgdrgsrg",
+      "name": "",
+      "x": 1366.1,
+      "y": 2851.3
+    },
+    {
+      "id": "ezgrhjhdzhdh",
+      "name": "",
+      "x": 1366.2,
+      "y": 2895
+    },
+    {
+      "id": "srtjuhrthhzh",
+      "name": "",
+      "x": 1365.8,
+      "y": 2918.5
+    },
+    {
+      "id": "AFAEFFAf",
+      "name": "",
+      "x": 1364.7,
+      "y": 2783.2
+    },
+    {
+      "id": "SEFSETFgsGG",
+      "name": "",
+      "x": 1363.3,
+      "y": 2689.3
+    },
+    {
+      "id": "e5urthzth",
+      "name": "",
+      "x": 1366.1,
+      "y": 3026.7
+    },
+    {
+      "id": "rzergwTZgrezg",
+      "name": "",
+      "x": 1360.8,
+      "y": 3065.9
+    },
+    {
+      "id": "xhdhZrhgdefh",
+      "name": "",
+      "x": 1406,
+      "y": 3027.1
+    },
+    {
+      "id": "chgmm vm mg",
+      "name": "",
+      "x": 1457.1,
+      "y": 3030.1
+    },
+    {
+      "id": "gcn nmngcngnx",
+      "name": "",
+      "x": 1458.3,
+      "y": 3052.8
+    },
+    {
+      "id": "xghbngfnxfgnmfgn",
+      "name": "",
+      "x": 1560.1,
+      "y": 3032.1
+    },
+    {
+      "id": "aSDFVAVDSV",
+      "name": "",
+      "x": 1560.9,
+      "y": 2843.9
+    },
+    {
+      "id": "aFDASFDFF",
+      "name": "",
+      "x": 1558.8,
+      "y": 2778.4
+    },
+    {
+      "id": "AFAGFVASFGAFSDF",
+      "name": "",
+      "x": 1558.1,
+      "y": 2641.1
+    },
+    {
+      "id": "dtjyxfjnfgjgnhgn",
+      "name": "",
+      "x": 1724.5,
+      "y": 2841.4
+    },
+    {
+      "id": "sZGsdgsdgG",
+      "name": "stairs",
+      "x": 1660.2,
+      "y": 2841.4,
+      "type": "stairs"
+    },
+    {
+      "id": "wshethdhdzh",
+      "name": "",
+      "x": 1663.3,
+      "y": 2986.1
+    },
+    {
+      "id": "fdzbgdbnzdbdfbdf",
+      "name": "",
+      "x": 1560.5,
+      "y": 2990.7
+    },
+    {
+      "id": "dzrgrgzrhhdhh",
+      "name": "",
+      "x": 1597.5,
+      "y": 2991.5
     }
   ],
   "edges": [
@@ -5143,6 +5387,696 @@
         [
           781.4,
           1877.8
+        ]
+      ]
+    },
+    {
+      "id": "E-300",
+      "from": "GH-F1-J-8",
+      "to": "feafafaf",
+      "points": [
+        [
+          1717,
+          2780.7
+        ],
+        [
+          1726.9,
+          2812.2
+        ]
+      ]
+    },
+    {
+      "id": "E-301",
+      "from": "feafafaf",
+      "to": "dtjyxfjnfgjgnhgn",
+      "points": [
+        [
+          1726.9,
+          2812.2
+        ],
+        [
+          1724.5,
+          2841.4
+        ]
+      ]
+    },
+    {
+      "id": "E-302",
+      "from": "dtjyxfjnfgjgnhgn",
+      "to": "sZGsdgsdgG",
+      "points": [
+        [
+          1724.5,
+          2841.4
+        ],
+        [
+          1660.2,
+          2841.4
+        ]
+      ]
+    },
+    {
+      "id": "E-303",
+      "from": "sZGsdgsdgG",
+      "to": "aSDFVAVDSV",
+      "points": [
+        [
+          1660.2,
+          2841.4
+        ],
+        [
+          1560.9,
+          2843.9
+        ]
+      ]
+    },
+    {
+      "id": "E-304",
+      "from": "aSDFVAVDSV",
+      "to": "aFDASFDFF",
+      "points": [
+        [
+          1560.9,
+          2843.9
+        ],
+        [
+          1558.8,
+          2778.4
+        ]
+      ]
+    },
+    {
+      "id": "E-305",
+      "from": "aFDASFDFF",
+      "to": "AW108",
+      "points": [
+        [
+          1558.8,
+          2778.4
+        ],
+        [
+          1531.9,
+          2778.8
+        ]
+      ]
+    },
+    {
+      "id": "E-306",
+      "from": "AFAGFVASFGAFSDF",
+      "to": "aFDASFDFF",
+      "points": [
+        [
+          1558.1,
+          2641.1
+        ],
+        [
+          1558.8,
+          2778.4
+        ]
+      ]
+    },
+    {
+      "id": "E-307",
+      "from": "AW107",
+      "to": "AFAGFVASFGAFSDF",
+      "points": [
+        [
+          1531.9,
+          2642
+        ],
+        [
+          1558.1,
+          2641.1
+        ]
+      ]
+    },
+    {
+      "id": "E-308",
+      "from": "AW-F1-ENT-1",
+      "to": "AFAGFVASFGAFSDF",
+      "points": [
+        [
+          1547.7,
+          2498.2
+        ],
+        [
+          1558.1,
+          2641.1
+        ]
+      ]
+    },
+    {
+      "id": "E-309",
+      "from": "aSDFVAVDSV",
+      "to": "fdzbgdbnzdbdfbdf",
+      "points": [
+        [
+          1560.9,
+          2843.9
+        ],
+        [
+          1560.5,
+          2990.7
+        ]
+      ]
+    },
+    {
+      "id": "E-310",
+      "from": "fdzbgdbnzdbdfbdf",
+      "to": "xghbngfnxfgnmfgn",
+      "points": [
+        [
+          1560.5,
+          2990.7
+        ],
+        [
+          1560.1,
+          3032.1
+        ]
+      ]
+    },
+    {
+      "id": "E-312",
+      "from": "wshethdhdzh",
+      "to": "habvdkabd,w",
+      "points": [
+        [
+          1663.3,
+          2986.1
+        ],
+        [
+          1705.3,
+          2953.9
+        ]
+      ]
+    },
+    {
+      "id": "E-311",
+      "from": "fdzbgdbnzdbdfbdf",
+      "to": "dzrgrgzrhhdhh",
+      "points": [
+        [
+          1560.5,
+          2990.7
+        ],
+        [
+          1597.5,
+          2991.5
+        ]
+      ]
+    },
+    {
+      "id": "E-313",
+      "from": "dzrgrgzrhhdhh",
+      "to": "wshethdhdzh",
+      "points": [
+        [
+          1597.5,
+          2991.5
+        ],
+        [
+          1663.3,
+          2986.1
+        ]
+      ]
+    },
+    {
+      "id": "E-314",
+      "from": "dzrgrgzrhhdhh",
+      "to": "AW124",
+      "points": [
+        [
+          1597.5,
+          2991.5
+        ],
+        [
+          1610.5,
+          3020.8
+        ]
+      ]
+    },
+    {
+      "id": "E-315",
+      "from": "AW124",
+      "to": "xghbngfnxfgnmfgn",
+      "points": [
+        [
+          1610.5,
+          3020.8
+        ],
+        [
+          1560.1,
+          3032.1
+        ]
+      ]
+    },
+    {
+      "id": "E-316",
+      "from": "xghbngfnxfgnmfgn",
+      "to": "chgmm vm mg",
+      "points": [
+        [
+          1560.1,
+          3032.1
+        ],
+        [
+          1457.1,
+          3030.1
+        ]
+      ]
+    },
+    {
+      "id": "E-317",
+      "from": "xghbngfnxfgnmfgn",
+      "to": "gcn nmngcngnx",
+      "points": [
+        [
+          1560.1,
+          3032.1
+        ],
+        [
+          1458.3,
+          3052.8
+        ]
+      ]
+    },
+    {
+      "id": "E-318",
+      "from": "chgmm vm mg",
+      "to": "alwdadjbajdb",
+      "points": [
+        [
+          1457.1,
+          3030.1
+        ],
+        [
+          1456.8,
+          3010.4
+        ]
+      ]
+    },
+    {
+      "id": "E-319",
+      "from": "gcn nmngcngnx",
+      "to": "rzergwTZgrezg",
+      "points": [
+        [
+          1458.3,
+          3052.8
+        ],
+        [
+          1360.8,
+          3065.9
+        ]
+      ]
+    },
+    {
+      "id": "E-320",
+      "from": "rzergwTZgrezg",
+      "to": "AW125",
+      "points": [
+        [
+          1360.8,
+          3065.9
+        ],
+        [
+          1357.1,
+          3086.5
+        ]
+      ]
+    },
+    {
+      "id": "E-321",
+      "from": "chgmm vm mg",
+      "to": "xhdhZrhgdefh",
+      "points": [
+        [
+          1457.1,
+          3030.1
+        ],
+        [
+          1406,
+          3027.1
+        ]
+      ]
+    },
+    {
+      "id": "E-322",
+      "from": "xhdhZrhgdefh",
+      "to": "e5urthzth",
+      "points": [
+        [
+          1406,
+          3027.1
+        ],
+        [
+          1366.1,
+          3026.7
+        ]
+      ]
+    },
+    {
+      "id": "E-323",
+      "from": "chgmm vm mg",
+      "to": "rzergwTZgrezg",
+      "points": [
+        [
+          1457.1,
+          3030.1
+        ],
+        [
+          1360.8,
+          3065.9
+        ]
+      ]
+    },
+    {
+      "id": "E-324",
+      "from": "e5urthzth",
+      "to": "AW119",
+      "points": [
+        [
+          1366.1,
+          3026.7
+        ],
+        [
+          1346.9,
+          3024.5
+        ]
+      ]
+    },
+    {
+      "id": "E-325",
+      "from": "rzergwTZgrezg",
+      "to": "AFNLFLKNA",
+      "points": [
+        [
+          1360.8,
+          3065.9
+        ],
+        [
+          1306.6,
+          3076.4
+        ]
+      ]
+    },
+    {
+      "id": "E-326",
+      "from": "rzergwTZgrezg",
+      "to": "e5urthzth",
+      "points": [
+        [
+          1360.8,
+          3065.9
+        ],
+        [
+          1366.1,
+          3026.7
+        ]
+      ]
+    },
+    {
+      "id": "E-327",
+      "from": "e5urthzth",
+      "to": "srtjuhrthhzh",
+      "points": [
+        [
+          1366.1,
+          3026.7
+        ],
+        [
+          1365.8,
+          2918.5
+        ]
+      ]
+    },
+    {
+      "id": "E-328",
+      "from": "srtjuhrthhzh",
+      "to": "AW118",
+      "points": [
+        [
+          1365.8,
+          2918.5
+        ],
+        [
+          1347.7,
+          2919.1
+        ]
+      ]
+    },
+    {
+      "id": "E-329",
+      "from": "srtjuhrthhzh",
+      "to": "ezgrhjhdzhdh",
+      "points": [
+        [
+          1365.8,
+          2918.5
+        ],
+        [
+          1366.2,
+          2895
+        ]
+      ]
+    },
+    {
+      "id": "E-330",
+      "from": "ezgrhjhdzhdh",
+      "to": "dfrzgdrgsrg",
+      "points": [
+        [
+          1366.2,
+          2895
+        ],
+        [
+          1366.1,
+          2851.3
+        ]
+      ]
+    },
+    {
+      "id": "E-331",
+      "from": "AW117",
+      "to": "ezgrhjhdzhdh",
+      "points": [
+        [
+          1347.7,
+          2896.5
+        ],
+        [
+          1366.2,
+          2895
+        ]
+      ]
+    },
+    {
+      "id": "E-332",
+      "from": "AW116",
+      "to": "dfrzgdrgsrg",
+      "points": [
+        [
+          1346.5,
+          2852.3
+        ],
+        [
+          1366.1,
+          2851.3
+        ]
+      ]
+    },
+    {
+      "id": "E-333",
+      "from": "AW115",
+      "to": "AFAEFFAf",
+      "points": [
+        [
+          1346.2,
+          2781.2
+        ],
+        [
+          1364.7,
+          2783.2
+        ]
+      ]
+    },
+    {
+      "id": "E-334",
+      "from": "AFAEFFAf",
+      "to": "dfrzgdrgsrg",
+      "points": [
+        [
+          1364.7,
+          2783.2
+        ],
+        [
+          1366.1,
+          2851.3
+        ]
+      ]
+    },
+    {
+      "id": "E-335",
+      "from": "AW114",
+      "to": "rtgz grsdgzsrg",
+      "points": [
+        [
+          1346.5,
+          2758.2
+        ],
+        [
+          1364.7,
+          2756.8
+        ]
+      ]
+    },
+    {
+      "id": "E-336",
+      "from": "rtgz grsdgzsrg",
+      "to": "AFAEFFAf",
+      "points": [
+        [
+          1364.7,
+          2756.8
+        ],
+        [
+          1364.7,
+          2783.2
+        ]
+      ]
+    },
+    {
+      "id": "E-337",
+      "from": "rtgz grsdgzsrg",
+      "to": "SEFSETFgsGG",
+      "points": [
+        [
+          1364.7,
+          2756.8
+        ],
+        [
+          1363.3,
+          2689.3
+        ]
+      ]
+    },
+    {
+      "id": "E-338",
+      "from": "SEFSETFgsGG",
+      "to": "AW113",
+      "points": [
+        [
+          1363.3,
+          2689.3
+        ],
+        [
+          1346.3,
+          2689.2
+        ]
+      ]
+    },
+    {
+      "id": "E-339",
+      "from": "AW112",
+      "to": "dgs beut",
+      "points": [
+        [
+          1346.3,
+          2667.5
+        ],
+        [
+          1362.4,
+          2667
+        ]
+      ]
+    },
+    {
+      "id": "E-340",
+      "from": "dgs beut",
+      "to": "SEFSETFgsGG",
+      "points": [
+        [
+          1362.4,
+          2667
+        ],
+        [
+          1363.3,
+          2689.3
+        ]
+      ]
+    },
+    {
+      "id": "E-341",
+      "from": "dgs beut",
+      "to": "afwef wwe vw3",
+      "points": [
+        [
+          1362.4,
+          2667
+        ],
+        [
+          1360.7,
+          2619.9
+        ]
+      ]
+    },
+    {
+      "id": "E-342",
+      "from": "afwef wwe vw3",
+      "to": "AW111",
+      "points": [
+        [
+          1360.7,
+          2619.9
+        ],
+        [
+          1342.9,
+          2619.9
+        ]
+      ]
+    },
+    {
+      "id": "E-343",
+      "from": "afwef wwe vw3",
+      "to": "lafnafdaf",
+      "points": [
+        [
+          1360.7,
+          2619.9
+        ],
+        [
+          1358.2,
+          2562
+        ]
+      ]
+    },
+    {
+      "id": "E-344",
+      "from": "fdzbgdbnzdbdfbdf",
+      "to": "AW124",
+      "points": [
+        [
+          1560.5,
+          2990.7
+        ],
+        [
+          1610.5,
+          3020.8
+        ]
+      ]
+    },
+    {
+      "id": "E-345",
+      "from": "dzrgrgzrhhdhh",
+      "to": "xghbngfnxfgnmfgn",
+      "points": [
+        [
+          1597.5,
+          2991.5
+        ],
+        [
+          1560.1,
+          3032.1
         ]
       ]
     }
