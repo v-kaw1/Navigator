@@ -449,12 +449,6 @@ function setUpTapToGo() {
             return;
         }
 
-        // no location choosen yet, so ask for one 1st
-        if (!document.getElementById("startSelect").value) {
-            document.getElementById("routeInfo").textContent = "Tap Set my location first, then tap where you want to go.";
-            return;
-        }
-
         // this tap is where you are
         if (settingStart) {
             pickPlace(document.getElementById("startSelect"), best);
@@ -465,6 +459,13 @@ function setUpTapToGo() {
             settingStart = false;
             return;
         }
+
+        // no location choosen yet, so ask for one 1st
+        if (!document.getElementById("startSelect").value) {
+            document.getElementById("routeInfo").textContent = "Tap Set my location first, then tap where you want to go.";
+            return;
+        }
+
         // this tap is where to go
         pickPlace(endSelect, best);
         document.getElementById("goButton").click();
@@ -511,6 +512,7 @@ async function start() {
 
         const startNode = document.getElementById("startSelect").value;
         const endNode = document.getElementById("endSelect").value;
+
         // need both places picked
         if (!startNode || !endNode) {
             document.getElementById("routeInfo").textContent = "Pick where you are and where you want to go.";

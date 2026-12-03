@@ -51,6 +51,7 @@ body {
     height: auto;
     user-select: none;
     touch-action: none;
+    transform: rotateX(55deg) rotateZ(-45deg);
 }
 
 #nearest {
