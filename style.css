@@ -29,6 +29,11 @@ body {
     border: 1px solid #ccc;
 }
 
+/* hidden has to win over display flex above */
+#editorBar[hidden] {
+    display: none;
+}
+
 #editorBar button.active {
     background: #1a5fd1;
     color: white;

@@ -165,6 +165,39 @@ function drawRoute(path) {
     // start and end dots
     addDot(routeLayer, nodes[path[0]], "#1a5fd1");
     addDot(routeLayer, nodes[path[path.length - 1]], "#d82828");
+
+    // zoom so the whole route is in view
+    fitToRoute(points);
+}
+
+
+// zoom the map so the whole route fits on screen
+function fitToRoute(points) {
+
+    const xs = points.map(point => Number(point.split(",")[0]));
+    const ys = points.map(point => Number(point.split(",")[1]));
+
+    const padding = 150;
+
+    // size of the route with some room around it (not too zoomed in on short routes)
+    let width = Math.max(Math.max(...xs) - Math.min(...xs) + padding * 2, 500);
+    let height = Math.max(Math.max(...ys) - Math.min(...ys) + padding * 2, 500);
+
+    // keep the same shape as the map on screen so the page doesn't jump around
+    const [, , currentWidth, currentHeight] = mapSvg.getAttribute("viewBox").split(" ").map(Number);
+    const shape = currentWidth / currentHeight;
+
+    if (width / height < shape) {
+        width = height * shape;
+    } else {
+        height = width / shape;
+    }
+
+    // centre of the route
+    const centreX = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const centreY = (Math.min(...ys) + Math.max(...ys)) / 2;
+
+    mapSvg.setAttribute("viewBox", `${centreX - width / 2} ${centreY - height / 2} ${width} ${height}`);
 }
 
 
@@ -551,6 +584,26 @@ async function start() {
             showRouteInfo(result);
         });
     });
+
+    // clear everything and go back to the full map
+    document.getElementById("clearButton").addEventListener("click", () => {
+
+        clearRoute();
+
+        const oldMarker = mapSvg.querySelector("#here-layer");
+        if (oldMarker) oldMarker.remove();
+
+        document.getElementById("startSelect").value = "";
+        document.getElementById("endSelect").value = "";
+        document.getElementById("routeInfo").textContent = "";
+
+        zoomToNodes();
+    });
+
+    // edit mode is only for me, open the page with ?edit=1 to see it
+    if (!new URLSearchParams(location.search).has("edit")) {
+        document.querySelector(".edit-toggle").style.display = "none";
+    }
 
     setUpEditor();
 }
