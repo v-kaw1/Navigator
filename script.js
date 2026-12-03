@@ -2,12 +2,30 @@ console.log("script loaded");
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-// files for this floor
-const MAP_FILE = "maps/HA.svg";
-const DATA_FILE = "data/F1.json";
+// every level of the campus, the first one loads first
+const LEVELS = [
+    { id: "F1", name: "Main level", map: "maps/HA.svg", data: "data/F1.json" },
+    { id: "LL", name: "Lower level", map: "maps/lowerlevel.svg", data: "data/LL.json" }
+];
+
+// how far it costs to go up or down between levels (stairs, elevator, ramp)
+const LEVEL_CHANGE_COST = 150;
+
+// the data of every level, by level id
+let levelData = {};
+
+// which level each node is on
+let nodeLevel = {};
+
+// the level on screen right now
+let currentLevel = LEVELS[0].id;
+
+// the last route and you-are-here node, so they come back when the level changes
+let lastPath = null;
+let hereNode = null;
 
 
-// everything from the data file
+// the data of the level on screen (this is what the editor changes)
 let navData = { floor: "", nodes: [], edges: [] };
 
 // nodes by id, used by dijkstra
@@ -23,7 +41,7 @@ let mapSvg = null;
 // Load the map (walls only) from HA.svg
 async function loadMap() {
 
-    const response = await fetch(MAP_FILE);
+    const response = await fetch(LEVELS[0].map);
     const svgText = await response.text();
 
     const parser = new DOMParser();
@@ -33,7 +51,17 @@ async function loadMap() {
     mapSvg = document.importNode(svg.documentElement, true);
     document.getElementById("map-container").appendChild(mapSvg);
 
-    // the old inkscape nodes and edges are not in used anymor
+    hideOldLayers();
+
+    // css set the size of my svg
+    mapSvg.removeAttribute("width");
+    mapSvg.removeAttribute("height");
+}
+
+
+// the old inkscape nodes and edges are not in used anymore
+function hideOldLayers() {
+
     [...mapSvg.querySelectorAll("g")].forEach(layer => {
 
         const label = layer.getAttribute("inkscape:label");
@@ -42,22 +70,29 @@ async function loadMap() {
             layer.style.display = "none";
         }
     });
-
-    // css set the size of my svg
-    mapSvg.removeAttribute("width");
-    mapSvg.removeAttribute("height");
 }
 
 
-// Loadingg nodes and edges from the data file
+// Loadingg nodes and edges from the data file of every level
 async function loadNavigationData() {
 
-    const response = await fetch(DATA_FILE, { cache: "no-store" });
-    navData = await response.json();
+    for (const level of LEVELS) {
+
+        try {
+            const response = await fetch(level.data, { cache: "no-store" });
+            levelData[level.id] = await response.json();
+        } catch (error) {
+            // a level with no file yet is just empty
+            console.log("No data for", level.id, error);
+            levelData[level.id] = { floor: level.id, nodes: [], edges: [] };
+        }
+    }
+
+    navData = levelData[currentLevel];
 
     updateGraph();
 
-    console.log("Navigation data:", navData);
+    console.log("Navigation data:", levelData);
 }
 
 
@@ -65,12 +100,34 @@ async function loadNavigationData() {
 function updateGraph() {
 
     nodes = {};
+    nodeLevel = {};
+    graphEdges = [];
 
-    navData.nodes.forEach(node => {
-        nodes[node.id] = node;
+    // every level goes in the same graph so a route can change levels
+    LEVELS.forEach(level => {
+
+        const data = levelData[level.id];
+
+        data.nodes.forEach(node => {
+
+            if (nodes[node.id]) console.log("Same id on two levels:", node.id);
+
+            nodes[node.id] = node;
+            nodeLevel[node.id] = level.id;
+        });
+
+        graphEdges.push(...buildGraphEdges(data.edges));
     });
 
-    graphEdges = buildGraphEdges(navData.edges);
+    // stairs, elevators and ramps that join two levels
+    Object.values(nodes).forEach(node => {
+
+        if (node.connectsTo && nodes[node.connectsTo]) {
+
+            graphEdges.push({ id: `${node.id}-up`, from: node.id, to: node.connectsTo, distance: LEVEL_CHANGE_COST, points: [] });
+            graphEdges.push({ id: `${node.id}-down`, from: node.connectsTo, to: node.id, distance: LEVEL_CHANGE_COST, points: [] });
+        }
+    });
 
     fillDropdowns();
 }
@@ -78,6 +135,9 @@ function updateGraph() {
 
 // zoom the map in on the nodes
 function zoomToNodes() {
+
+    // a level with no nodes yet keeps the map's own view
+    if (navData.nodes.length === 0) return;
 
     const xs = navData.nodes.map(node => node.x);
     const ys = navData.nodes.map(node => node.y);
@@ -112,12 +172,20 @@ function fillDropdowns() {
     // for rooms that share same entrance/area and are super close together
     const places = [];
 
-    navData.nodes
-        .filter(node => node.name && !["washroom", "elevator", "stairs"].includes(node.type))
-        .forEach(node => {
-            const labels = node.rooms ? node.rooms : [node.name];
-            labels.forEach(label => places.push({ label: label, id: node.id }));
-        });
+    LEVELS.forEach((level, index) => {
+
+        levelData[level.id].nodes
+            .filter(node => node.name && !["washroom", "elevator", "stairs"].includes(node.type))
+            .forEach(node => {
+                const labels = node.rooms ? node.rooms : [node.name];
+
+                // places on the other levels say which level they are on
+                labels.forEach(label => places.push({
+                    label: index === 0 ? label : label + " (" + level.name + ")",
+                    id: node.id
+                }));
+            });
+    });
 
     places.sort((a, b) => a.label.localeCompare(b.label));
 
@@ -131,43 +199,110 @@ function fillDropdowns() {
 }
 
 
-// draw the route on the map
+// draw the route on the map (only the part that is on this level)
 function drawRoute(path) {
 
     clearRoute();
+    lastPath = path;
 
     const routeLayer = document.createElementNS(SVG_NS, "g");
     routeLayer.setAttribute("id", "route-layer");
     mapSvg.appendChild(routeLayer);
 
-    const points = [];
+    // a new line starts every time the route comes back to this level
+    const lines = [[]];
 
     for (let i = 0; i < path.length - 1; i++) {
+
+        // parts on another level, or the stairs between levels, are not drawn here
+        if (nodeLevel[path[i]] !== currentLevel || nodeLevel[path[i + 1]] !== currentLevel) {
+
+            if (lines[lines.length - 1].length > 0) lines.push([]);
+            continue;
+        }
 
         // the shortest edge between these two nodes
         const edge = graphEdges
             .filter(e => e.from === path[i] && e.to === path[i + 1])
             .sort((a, b) => a.distance - b.distance)[0];
 
-        edge.points.forEach(point => points.push(point.join(",")));
+        edge.points.forEach(point => lines[lines.length - 1].push(point.join(",")));
     }
 
-    // the route line
-    const line = document.createElementNS(SVG_NS, "polyline");
-    line.setAttribute("points", points.join(" "));
-    line.setAttribute("fill", "none");
-    line.setAttribute("stroke", "#008f0a");
-    line.setAttribute("stroke-width", "6");
-    line.setAttribute("stroke-linecap", "round");
-    line.setAttribute("stroke-linejoin", "round");
-    routeLayer.appendChild(line);
+    const points = [];
+
+    // the route lines
+    lines.filter(line => line.length > 0).forEach(linePoints => {
+
+        const line = document.createElementNS(SVG_NS, "polyline");
+        line.setAttribute("points", linePoints.join(" "));
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", "#008f0a");
+        line.setAttribute("stroke-width", "6");
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("stroke-linejoin", "round");
+        routeLayer.appendChild(line);
+
+        points.push(...linePoints);
+    });
+
+    // orange dots where the route goes up or down to another level
+    path.forEach((id, i) => {
+
+        const next = path[i + 1];
+        const before = path[i - 1];
+
+        const changesLevel = (next && nodeLevel[next] !== nodeLevel[id]) || (before && nodeLevel[before] !== nodeLevel[id]);
+
+        if (changesLevel && nodeLevel[id] === currentLevel) {
+            addDot(routeLayer, nodes[id], "#e69500");
+        }
+    });
 
     // start and end dots
-    addDot(routeLayer, nodes[path[0]], "#1a5fd1");
-    addDot(routeLayer, nodes[path[path.length - 1]], "#d82828");
+    if (nodeLevel[path[0]] === currentLevel) addDot(routeLayer, nodes[path[0]], "#1a5fd1");
+
+    const last = path[path.length - 1];
+    if (nodeLevel[last] === currentLevel) addDot(routeLayer, nodes[last], "#d82828");
 
     // zoom so the whole route is in view
-    fitToRoute(points);
+    if (points.length > 0) fitToRoute(points);
+}
+
+
+// change the level on screen
+async function switchLevel(levelId) {
+
+    if (levelId === currentLevel) return;
+
+    // the editor saves one file per level, don't lose changes
+    if (unsavedChanges && !confirm("This level has changes that are not saved. Switch anyway?")) return;
+
+    const level = LEVELS.find(l => l.id === levelId);
+
+    const response = await fetch(level.map);
+    const svgText = await response.text();
+    const root = new DOMParser().parseFromString(svgText, "image/svg+xml").documentElement;
+
+    // put the new map in the same svg so the zoom and tap code keeps working
+    currentLevel = levelId;
+    navData = levelData[levelId];
+    unsavedChanges = false;
+    saveHandle = null;
+
+    mapSvg.replaceChildren(...[...root.childNodes].map(child => document.importNode(child, true)));
+    mapSvg.setAttribute("viewBox", root.getAttribute("viewBox"));
+    hideOldLayers();
+    zoomToNodes();
+
+    // bring back what belongs on this level
+    if (hereNode && nodeLevel[hereNode.id] === currentLevel) showHereMarker(hereNode);
+    if (lastPath) drawRoute(lastPath);
+    drawEditLayer();
+
+    document.querySelectorAll("#levels button").forEach(button => {
+        button.classList.toggle("active", button.dataset.level === currentLevel);
+    });
 }
 
 
@@ -206,6 +341,8 @@ function clearRoute() {
 
     const oldRoute = mapSvg.querySelector("#route-layer");
     if (oldRoute) oldRoute.remove();
+
+    lastPath = null;
 }
 
 
@@ -223,6 +360,8 @@ function addDot(layer, node, colour) {
 }
 // show a marker where you are
 function showHereMarker(node) {
+
+    hereNode = node;
 
     // remove the old marker
     const oldMarker = mapSvg.querySelector("#here-layer");
@@ -258,12 +397,28 @@ function showRouteInfo(result) {
     }
 
     // only list places with a name, not junctions
-    const stops = result.path
-        .filter(id => nodes[id].name)
-        .map(id => nodes[id].name);
+    const stops = [];
+    let level = nodeLevel[result.path[0]];
 
-    info.textContent =
-        stops.join(" → ") + "  (" + Math.round(result.distance) + " map units)";
+    result.path.forEach(id => {
+
+        // say when the route changes level
+        if (nodeLevel[id] !== level) {
+            level = nodeLevel[id];
+            stops.push("[" + LEVELS.find(l => l.id === level).name + "]");
+        }
+
+        if (nodes[id].name) stops.push(nodes[id].name);
+    });
+
+    let text = stops.join(" → ") + "  (" + Math.round(result.distance) + " map units)";
+
+    // the route is on more than one level
+    if (result.path.some(id => nodeLevel[id] !== nodeLevel[result.path[0]])) {
+        text += "  Use the level buttons to see each part.";
+    }
+
+    info.textContent = text;
 }
 
 
@@ -467,7 +622,10 @@ function setUpTapToGo() {
             if (node.type) places.push(node);
         });
 
-        places.forEach(node => {
+        // only places on the level on screen
+        const placesHere = places.filter(node => nodeLevel[node.id] === currentLevel);
+
+        placesHere.forEach(node => {
 
             const distance = Math.hypot(node.x - point.x, node.y - point.y);
 
@@ -541,7 +699,7 @@ async function start() {
     window.addEventListener("mouseup", endPan);
 
     // run the route when Go is pressed
-    document.getElementById("goButton").addEventListener("click", () => {
+    document.getElementById("goButton").addEventListener("click", async () => {
 
         const startNode = document.getElementById("startSelect").value;
         const endNode = document.getElementById("endSelect").value;
@@ -555,6 +713,8 @@ async function start() {
         const result = findShortestPath(nodes, graphEdges, startNode, endNode);
 
         if (result) {
+            // show the level the route starts on
+            await switchLevel(nodeLevel[result.path[0]]);
             drawRoute(result.path);
         } else {
             clearRoute();
@@ -566,7 +726,7 @@ async function start() {
     // nearest washroom / elevator / stairs from the "From" place
     document.querySelectorAll(".nearest-btn").forEach(button => {
 
-        button.addEventListener("click", () => {
+        button.addEventListener("click", async () => {
 
             const startNode = document.getElementById("startSelect").value;
             if (!startNode) {
@@ -576,6 +736,7 @@ async function start() {
             const result = findNearest(nodes, graphEdges, startNode, button.dataset.type);
 
             if (result) {
+                await switchLevel(nodeLevel[result.path[0]]);
                 drawRoute(result.path);
             } else {
                 clearRoute();
@@ -585,6 +746,18 @@ async function start() {
         });
     });
 
+    // one button for every level
+    LEVELS.forEach(level => {
+
+        const button = document.createElement("button");
+        button.textContent = level.name;
+        button.dataset.level = level.id;
+        button.classList.toggle("active", level.id === currentLevel);
+        button.addEventListener("click", () => switchLevel(level.id));
+
+        document.getElementById("levels").appendChild(button);
+    });
+
     // clear everything and go back to the full map
     document.getElementById("clearButton").addEventListener("click", () => {
 
@@ -592,6 +765,7 @@ async function start() {
 
         const oldMarker = mapSvg.querySelector("#here-layer");
         if (oldMarker) oldMarker.remove();
+        hereNode = null;
 
         document.getElementById("startSelect").value = "";
         document.getElementById("endSelect").value = "";

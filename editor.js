@@ -219,7 +219,12 @@ function addNode(point) {
     const type = prompt("Type (washroom, elevator, stairs, or leave empty):", "");
     if (type === null) return;
 
-
+    // stairs, elevators and ramps can join to the same thing on another level
+    let connectsTo = "";
+    if (["stairs", "elevator", "ramp"].includes(type.trim().toLowerCase())) {
+        connectsTo = prompt("Joins to which node on the other level? (its id, or leave empty):", "");
+        if (connectsTo === null) return;
+    }
 
     // if the click was on an edge, put the node on it and split the edge
     const hit = findEdgeNear(point, 8);
@@ -231,6 +236,7 @@ function addNode(point) {
         y: round(hit ? hit.y : point.y)
     };
     if (type.trim()) node.type = type.trim().toLowerCase();
+    if (connectsTo.trim()) node.connectsTo = connectsTo.trim();
 
     navData.nodes.push(node);
 
@@ -311,6 +317,13 @@ function editNode(id) {
     const type = prompt("Type (washroom, elevator, stairs, or leave empty):", node.type || "");
     if (type === null) return;
 
+    // stairs, elevators and ramps can join to the same thing on another level
+    let connectsTo = node.connectsTo || "";
+    if (["stairs", "elevator", "ramp"].includes(type.trim().toLowerCase())) {
+        connectsTo = prompt("Joins to which node on the other level? (its id, or leave empty):", connectsTo);
+        if (connectsTo === null) return;
+    }
+
     const cleanId = newId.trim();
 
     if (cleanId !== id) {
@@ -333,6 +346,12 @@ function editNode(id) {
         node.type = type.trim().toLowerCase();
     } else {
         delete node.type;
+    }
+
+    if (connectsTo.trim()) {
+        node.connectsTo = connectsTo.trim();
+    } else {
+        delete node.connectsTo;
     }
 
     dataChanged();
@@ -513,7 +532,7 @@ async function saveData() {
 
             if (!saveHandle) {
                 saveHandle = await window.showSaveFilePicker({
-                    suggestedName: DATA_FILE.split("/").pop(),
+                    suggestedName: LEVELS.find(l => l.id === currentLevel).data.split("/").pop(),
                     types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
                 });
             }
@@ -538,7 +557,7 @@ async function saveData() {
     // other browsers: download the file
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-    link.download = DATA_FILE.split("/").pop();
+    link.download = LEVELS.find(l => l.id === currentLevel).data.split("/").pop();
     link.click();
 
     unsavedChanges = false;
