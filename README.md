@@ -1,3 +1,4 @@
+
 # 2D Navigator Mind-map
 
 ## Problem
@@ -44,3 +45,6 @@
 > apply the routing
 > apply the evaluation metrics
 > fix up the UI
+
+## Credits
+Floor plans © Concordia University of Edmonton, used for educational purposes.

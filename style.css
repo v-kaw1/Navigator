@@ -103,3 +103,9 @@ body {
     fill: #222;
     pointer-events: none;
 }
+
+.credit {
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+}
